@@ -25,6 +25,25 @@ export async function proxyCustomerBackend(
     Authorization: `Bearer ${token}`,
   };
 
+  // Forward real client network and device headers for security & device login audit
+  const forwardedFor = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip");
+  if (forwardedFor) headers["X-Forwarded-For"] = forwardedFor;
+
+  const ua = req.headers.get("user-agent");
+  if (ua) headers["User-Agent"] = ua;
+
+  const deviceId = req.headers.get("x-device-id");
+  if (deviceId) headers["X-Device-Id"] = deviceId;
+
+  const deviceScreen = req.headers.get("x-device-screen");
+  if (deviceScreen) headers["X-Device-Screen"] = deviceScreen;
+
+  const devicePlatform = req.headers.get("x-device-platform");
+  if (devicePlatform) headers["X-Device-Platform"] = devicePlatform;
+
+  const deviceType = req.headers.get("x-device-type");
+  if (deviceType) headers["X-Device-Type"] = deviceType;
+
   let body: BodyInit | undefined;
   const method = req.method.toUpperCase();
 

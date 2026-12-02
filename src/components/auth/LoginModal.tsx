@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/input-otp";
 import { ShieldCheck, ArrowRight, Loader2, KeyRound, Sparkles } from "lucide-react";
 import { customerLoginAction, sendOtpAction } from "@/app/actions/customer-auth";
+import { getClientDeviceTelemetry } from "@/lib/device";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -42,7 +43,8 @@ export function LoginModal({ isOpen, onOpenChange, redirectTo = "/dashboard" }: 
     setIsLoading(true);
     setError("");
 
-    const result = await sendOtpAction(cleanPhone);
+    const device = getClientDeviceTelemetry();
+    const result = await sendOtpAction(cleanPhone, device);
     setIsLoading(false);
 
     if (!result.success) {
@@ -63,7 +65,8 @@ export function LoginModal({ isOpen, onOpenChange, redirectTo = "/dashboard" }: 
     setIsLoading(true);
     setError("");
 
-    const result = await customerLoginAction(phone, otp, referralCode);
+    const device = getClientDeviceTelemetry();
+    const result = await customerLoginAction(phone, otp, referralCode, device);
     if (!result.success) {
       setIsLoading(false);
       setError(result.error || "Invalid or expired OTP. Please try again.");

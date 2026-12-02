@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { RazorpayCheckoutButton } from "@/components/payments/RazorpayCheckoutButton";
+import { getDeviceHeaders } from "@/lib/device";
+import { logClientAudit } from "@/lib/auditLogger";
 
 interface LoanStatusData {
   id: string;
@@ -107,6 +109,13 @@ export default function ApplicationStatusPage() {
       const loanData: LoanStatusData = detailJson.data;
       setLoan(loanData);
 
+      logClientAudit({
+        action: "LOAN_STATUS_VIEWED",
+        entityId: loanData.id,
+        stepName: loanData.status,
+        details: `Customer viewed application tracking status: ${loanData.status}`,
+      });
+
       const rank = stepRank(loanData.status);
       if (rank >= stepRank("OFFER_GENERATED")) {
         const offerRes = await fetch(`/api/portal/loans/${encodeURIComponent(targetId)}/offer`);
@@ -130,14 +139,24 @@ export default function ApplicationStatusPage() {
     if (!loan) return;
     setActionBusy(true);
     try {
+      const deviceHeaders = getDeviceHeaders();
       const res = await fetch(`/api/portal/loans/${encodeURIComponent(loan.id)}/${endpoint}`, {
         method: "POST",
+        headers: {
+          ...deviceHeaders,
+        },
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json?.success === false) {
         toast.error(json?.message || "Action failed. Please try again.");
       } else {
         toast.success(successMsg);
+        logClientAudit({
+          action: `LOAN_STATUS_${endpoint.toUpperCase().replace(/-/g, "_")}`,
+          entityId: loan.id,
+          stepName: loan.status,
+          details: `User executed loan transition action: ${endpoint}`,
+        });
         await loadStatus();
       }
     } catch {
@@ -151,14 +170,24 @@ export default function ApplicationStatusPage() {
     if (!loan) return;
     setActionBusy(true);
     try {
+      const deviceHeaders = getDeviceHeaders();
       const res = await fetch(`/api/portal/loans/${encodeURIComponent(loan.id)}/disburse`, {
         method: "POST",
+        headers: {
+          ...deviceHeaders,
+        },
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json?.success === false) {
         toast.error(json?.message || "Disbursement failed. Please retry or contact support.");
       } else {
         toast.success("Payout processed successfully! Loan amount disbursed to your bank account.");
+        logClientAudit({
+          action: "LOAN_STATUS_DISBURSE_REQUESTED",
+          entityId: loan.id,
+          stepName: loan.status,
+          details: "User initiated instant loan disbursement to bank account",
+        });
         await loadStatus();
       }
     } catch {
