@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   CheckCircle2,
   ArrowRight,
@@ -86,6 +87,12 @@ export default function ApplyLoanPage() {
   const [scoreHint, setScoreHint] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [underwritingStage, setUnderwritingStage] = useState(0);
+  const [existingLoanBanner, setExistingLoanBanner] = useState<{
+    mode: string;
+    loanId: string;
+    status: string;
+    amount?: number;
+  } | null>(null);
 
   // Verification Flags
   const [isVerifyingPan, setIsVerifyingPan] = useState(false);
@@ -136,6 +143,14 @@ export default function ApplyLoanPage() {
     if (score && /^\d+$/.test(score)) {
       setScoreHint(score);
     }
+    const qAmount = Number(params.get("amount"));
+    if (Number.isFinite(qAmount) && qAmount >= MIN_AMOUNT && qAmount <= MAX_AMOUNT) {
+      setAmount(qAmount);
+    }
+    const qTenure = Number(params.get("tenure"));
+    if (TENURE_OPTIONS.some((t) => t.value === qTenure)) {
+      setTenure(qTenure);
+    }
 
     // Try loading cached draft from localStorage
     try {
@@ -156,7 +171,7 @@ export default function ApplyLoanPage() {
       // Ignore cache load errors
     }
 
-    // Pre-fill user profile if logged in
+    // Pre-fill user profile & check existing application/loan state
     fetch("/api/portal/users/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
@@ -165,6 +180,8 @@ export default function ApplyLoanPage() {
         setFormData((prev) => ({
           ...prev,
           fullName: prev.fullName || u.full_name || "",
+          dob: prev.dob || u.dob || "",
+          gender: prev.gender || u.gender || "Male",
           pan: prev.pan || u.pan_number || "",
           aadhaar: prev.aadhaar || u.aadhar_number || "",
           bankName: prev.bankName || u.bank_name || "",
@@ -173,6 +190,27 @@ export default function ApplyLoanPage() {
           ifsc: prev.ifsc || u.ifsc_code || "",
         }));
         if (u.pan_number) setIsPanVerified(true);
+      })
+      .catch(() => {});
+
+    fetch("/api/portal/loans/dashboard-summary")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        const summary = json?.data ?? json;
+        if (!summary) return;
+        const mode = String(summary.mode || "").toUpperCase();
+        const loan = summary.loan;
+        if (
+          loan?.id &&
+          ["APPLICATION_IN_PROGRESS", "ACTIVE", "OVERDUE"].includes(mode)
+        ) {
+          setExistingLoanBanner({
+            mode,
+            loanId: String(loan.id),
+            status: String(loan.status || loan.current_step || mode),
+            amount: Number(loan.approved_amount || loan.requested_amount || 0),
+          });
+        }
       })
       .catch(() => {});
 
@@ -500,7 +538,7 @@ export default function ApplyLoanPage() {
       } catch {}
 
       toast.success("Application successfully submitted for underwriting!");
-      router.push(`/apply/status?loan_id=${encodeURIComponent(loanId)}`);
+      router.push(`/user/apply/status?loan_id=${encodeURIComponent(loanId)}`);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to submit application.";
       toast.error(message);
@@ -511,6 +549,53 @@ export default function ApplyLoanPage() {
 
   return (
     <div className="max-w-3xl mx-auto pb-24 md:pb-12 space-y-6 animate-in fade-in duration-300">
+      {existingLoanBanner && (
+        <div
+          className={`rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            existingLoanBanner.mode === "OVERDUE"
+              ? "bg-rose-50 border-rose-200 text-rose-900"
+              : "bg-blue-50 border-blue-200 text-blue-950"
+          }`}
+        >
+          <div className="space-y-0.5 text-xs sm:text-sm">
+            <p className="font-bold flex items-center gap-1.5">
+              <AlertCircle className="w-4 h-4 shrink-0 text-blue-600" />
+              {existingLoanBanner.mode === "APPLICATION_IN_PROGRESS"
+                ? "You already have a loan application in progress"
+                : existingLoanBanner.mode === "OVERDUE"
+                ? "You have an overdue loan installment"
+                : "You already have an active AapkaCredit loan"}
+            </p>
+            <p className="text-xs opacity-80">
+              Loan #{existingLoanBanner.loanId.slice(0, 8).toUpperCase()} • Status:{" "}
+              {existingLoanBanner.status.replace(/_/g, " ")}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={
+                existingLoanBanner.mode === "APPLICATION_IN_PROGRESS"
+                  ? `/user/apply/status?loan_id=${encodeURIComponent(existingLoanBanner.loanId)}`
+                  : "/user/dashboard"
+              }
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+            >
+              {existingLoanBanner.mode === "APPLICATION_IN_PROGRESS"
+                ? "Resume Application"
+                : "Go to Dashboard"}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setExistingLoanBanner(null)}
+              className="px-2.5 py-2 rounded-xl text-xs font-medium hover:bg-white/60 transition"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* ── Mobile & Desktop App-Style Header ── */}
       <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs">
         <div className="flex items-center justify-between gap-3 mb-3">

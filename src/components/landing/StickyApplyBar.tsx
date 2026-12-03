@@ -55,7 +55,7 @@ export function StickyApplyBar() {
             Calculate EMI
           </Link>
           <Link
-            href="/apply"
+            href="/user/apply"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm rounded-lg transition shadow-xs whitespace-nowrap"
           >
             <span>Apply in 2 mins</span>

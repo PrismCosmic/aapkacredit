@@ -91,8 +91,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/apply" className="hover:text-blue-400 transition">
+                <Link href="/user/apply" className="hover:text-blue-400 transition">
                   Apply Online
+                </Link>
+              </li>
+              <li>
+                <Link href="/user/login" className="hover:text-blue-400 transition">
+                  User Dashboard Login
                 </Link>
               </li>
             </ul>
@@ -125,6 +130,11 @@ export function Footer() {
               <li>
                 <Link href="/press" className="hover:text-blue-400 transition">
                   Media & Press
+                </Link>
+              </li>
+              <li>
+                <Link href="/admindashboard" className="hover:text-blue-400 transition">
+                  Admin Console
                 </Link>
               </li>
             </ul>

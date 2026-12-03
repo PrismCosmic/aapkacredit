@@ -565,7 +565,7 @@ export function ApplicationDetails({
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div className="flex items-center gap-4">
           <Button variant="outline" size="icon" asChild className="border-border hover:bg-muted">
-            <Link href="/admin/applications">
+            <Link href="/admindashboard/applications">
               <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>

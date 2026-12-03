@@ -21,7 +21,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [redirectTo, setRedirectTo] = useState("/dashboard");
+  const [redirectTo, setRedirectTo] = useState("/user/dashboard");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -81,20 +81,26 @@ export function Navbar() {
           {/* Right Action CTAs */}
           <div className="hidden md:flex items-center gap-3">
             <Link
-              href="/apply/status"
+              href="/user/apply/status"
               className="px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
             >
               Track Application
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setIsLoginModalOpen(true)}
+            <Link
+              href="/user/login"
+              className="px-3.5 py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
+            >
+              User Login
+            </Link>
+
+            <Link
+              href="/user/apply"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-xs active:scale-98"
             >
-              <span>Login / Apply</span>
+              <span>Apply Now</span>
               <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu Hamburger */}
@@ -123,25 +129,29 @@ export function Navbar() {
                 </Link>
               ))}
               <Link
-                href="/apply/status"
+                href="/user/apply/status"
                 onClick={() => setOpen(false)}
                 className="px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"
               >
                 Track Application
               </Link>
+              <Link
+                href="/user/login"
+                onClick={() => setOpen(false)}
+                className="px-3 py-2 text-sm font-medium text-slate-700 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition"
+              >
+                Borrower Portal Login
+              </Link>
             </div>
 
             <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setIsLoginModalOpen(true);
-                }}
+              <Link
+                href="/user/apply"
+                onClick={() => setOpen(false)}
                 className="w-full py-3 bg-blue-600 text-white text-center font-bold text-sm rounded-xl shadow-xs"
               >
-                Login / Apply Now
-              </button>
+                Apply Now
+              </Link>
             </div>
           </div>
         )}

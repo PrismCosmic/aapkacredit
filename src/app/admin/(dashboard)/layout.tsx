@@ -51,7 +51,7 @@ export default async function AdminRootLayout({
       desc: `${d.customer_name || d.loan_id} — ₹${Number(d.amount || 0).toLocaleString("en-IN")}`,
       time: d.status,
       type: "alert",
-      href: "/admin/disbursements",
+      href: "/admindashboard/disbursements",
     });
   });
 
@@ -68,7 +68,7 @@ export default async function AdminRootLayout({
       desc: `${t.customer_name || "Customer"}: ${t.subject}`,
       time: t.priority || "OPEN",
       type: "support",
-      href: "/admin/support",
+      href: "/admindashboard/support",
     });
   });
 
@@ -80,7 +80,7 @@ export default async function AdminRootLayout({
       desc: "Underwriting / KYC review required in queue.",
       time: "Queue",
       type: "success",
-      href: "/admin/applications",
+      href: "/admindashboard/applications",
     });
   }
 

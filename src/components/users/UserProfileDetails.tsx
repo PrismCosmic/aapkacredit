@@ -187,7 +187,7 @@ export function UserProfileDetails({ userId, initialData }: { userId: string; in
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Button variant="outline" size="icon" asChild className="border-border hover:bg-muted">
-            <Link href="/admin/users">
+            <Link href="/admindashboard/users">
               <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>

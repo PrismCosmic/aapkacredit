@@ -224,7 +224,7 @@ export default function ApplicationStatusPage() {
           You have not submitted a loan application yet. Apply in minutes to get an instant credit decision.
         </p>
         <Link
-          href="/apply"
+          href="/user/apply"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-500/20"
         >
           Apply Now <ArrowRight className="w-4 h-4" />
@@ -654,13 +654,13 @@ export default function ApplicationStatusPage() {
       {/* Navigation Footer */}
       <div className="flex justify-center gap-4">
         <Link
-          href="/dashboard"
+          href="/user/dashboard"
           className="px-6 py-3 rounded-xl bg-muted hover:bg-muted/80 font-semibold text-sm transition-colors"
         >
           Go to Dashboard
         </Link>
         <Link
-          href="/loans"
+          href="/user/loans"
           className="px-6 py-3 rounded-xl border border-border hover:bg-muted font-semibold text-sm transition-colors"
         >
           View All Loans

@@ -69,9 +69,9 @@ export function Hero() {
   const handleMobileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (mobileNumber.length >= 10) {
-      router.push(`/apply?mobile=${encodeURIComponent(mobileNumber)}&amount=${loanAmount}&tenure=${tenureMonths}`);
+      router.push(`/user/apply?mobile=${encodeURIComponent(mobileNumber)}&amount=${loanAmount}&tenure=${tenureMonths}`);
     } else {
-      router.push(`/apply?amount=${loanAmount}&tenure=${tenureMonths}`);
+      router.push(`/user/apply?amount=${loanAmount}&tenure=${tenureMonths}`);
     }
   };
 
@@ -347,7 +347,7 @@ export function Hero() {
               {/* Action Button */}
               <div className="mt-4">
                 <Link
-                  href={`/apply?amount=${loanAmount}&tenure=${tenureMonths}`}
+                  href={`/user/apply?amount=${loanAmount}&tenure=${tenureMonths}`}
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg transition active:scale-[0.99]"
                 >
                   <span>Apply for ₹{loanAmount.toLocaleString("en-IN")}</span>

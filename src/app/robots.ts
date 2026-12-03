@@ -6,28 +6,28 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/actions/", "/api/", "/_next/"],
+        disallow: ["/admin/", "/admindashboard/", "/user/", "/actions/", "/api/", "/_next/"],
       },
       // Explicitly allow major AI crawlers for Generative Engine Optimization (GEO)
       {
         userAgent: "GPTBot",
         allow: "/",
-        disallow: ["/admin/", "/actions/", "/api/"],
+        disallow: ["/admin/", "/admindashboard/", "/user/", "/actions/", "/api/"],
       },
       {
         userAgent: "Google-Extended",
         allow: "/",
-        disallow: ["/admin/", "/actions/", "/api/"],
+        disallow: ["/admin/", "/admindashboard/", "/user/", "/actions/", "/api/"],
       },
       {
         userAgent: "PerplexityBot",
         allow: "/",
-        disallow: ["/admin/", "/actions/", "/api/"],
+        disallow: ["/admin/", "/admindashboard/", "/user/", "/actions/", "/api/"],
       },
       {
         userAgent: "ClaudeBot",
         allow: "/",
-        disallow: ["/admin/", "/actions/", "/api/"],
+        disallow: ["/admin/", "/admindashboard/", "/user/", "/actions/", "/api/"],
       },
     ],
     sitemap: "https://aapkacredit.com/sitemap.xml",

@@ -138,7 +138,7 @@ export default function CheckoutPage() {
             You do not have any pending EMIs or loan fees at the moment.
           </p>
           <Link
-            href="/apply"
+            href="/user/apply"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"
           >
             Apply for a Loan
@@ -300,7 +300,7 @@ export default function CheckoutPage() {
                   Payment ID: <span className="font-mono font-bold">{lastPayment.payment_id}</span>
                 </p>
                 <Link
-                  href="/loans"
+                  href="/user/loans"
                   className="inline-flex items-center gap-1 font-bold underline pt-1"
                 >
                   View Updated Loan Statement <ArrowRight className="w-3 h-3" />

@@ -11,9 +11,9 @@ export function FinalCta() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (mobile.length >= 10) {
-      router.push(`/apply?mobile=${encodeURIComponent(mobile)}`);
+      router.push(`/user/apply?mobile=${encodeURIComponent(mobile)}`);
     } else {
-      router.push("/apply");
+      router.push("/user/apply");
     }
   };
 

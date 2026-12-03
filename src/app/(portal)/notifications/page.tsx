@@ -15,7 +15,7 @@ export default async function NotificationsPage() {
           </p>
         </div>
         <Link
-          href="/dashboard"
+          href="/user/dashboard"
           className="text-sm font-semibold text-primary hover:underline"
         >
           Back to Overview

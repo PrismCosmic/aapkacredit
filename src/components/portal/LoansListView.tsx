@@ -186,7 +186,7 @@ export function LoansListView({ loans, user, initialQuery = "" }: LoansListViewP
               : "Try clearing your search filter."}
           </p>
           <Link
-            href="/apply"
+            href="/user/apply"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"
           >
             Apply for a Loan
@@ -271,7 +271,7 @@ export function LoansListView({ loans, user, initialQuery = "" }: LoansListViewP
                     </button>
                     {!isActive && !isClosed && (
                       <Link
-                        href={`/apply/status?loan_id=${encodeURIComponent(loan.id)}`}
+                        href={`/user/apply/status?loan_id=${encodeURIComponent(loan.id)}`}
                         className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
                       >
                         Resume Application

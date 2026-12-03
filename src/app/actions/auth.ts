@@ -61,12 +61,12 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
     path: "/",
   });
 
-  redirect("/admin");
+  redirect("/admindashboard");
 }
 
 export async function logoutAction() {
   const cookieStore = await cookies();
   cookieStore.delete("admin_session");
   cookieStore.delete("admin_meta");
-  redirect("/admin/login");
+  redirect("/admindashboard/login");
 }

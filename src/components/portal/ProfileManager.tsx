@@ -17,9 +17,10 @@ import {
   Clock,
   Shield,
   RotateCw,
+  KeyRound,
 } from "lucide-react";
 import { toast } from "sonner";
-import { customerLogoutAction } from "@/app/actions/customer-auth";
+import { customerLogoutAction, setCustomerPinAction } from "@/app/actions/customer-auth";
 import type { CustomerUser } from "@/lib/customerApi";
 import { getClientDeviceTelemetry } from "@/lib/device";
 
@@ -78,6 +79,8 @@ export function ProfileManager({
     current_address: initialUser?.current_address || "",
   });
   const [saving, setSaving] = useState(false);
+  const [pinValue, setPinValue] = useState("");
+  const [savingPin, setSavingPin] = useState(false);
   const [logins, setLogins] = useState<LoginAuditRecord[]>([]);
   const [loadingLogins, setLoadingLogins] = useState(false);
   const [currentDevice, setCurrentDevice] = useState<string>("");
@@ -102,6 +105,23 @@ export function ProfileManager({
     setCurrentDevice(`${telemetry.deviceType} (${telemetry.platform} · ${telemetry.browser})`);
     fetchLogins();
   }, []);
+
+  const handleSetPin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{4,6}$/.test(pinValue)) {
+      toast.error("Security PIN must be 4 to 6 digits");
+      return;
+    }
+    setSavingPin(true);
+    const res = await setCustomerPinAction(pinValue);
+    setSavingPin(false);
+    if (!res.success) {
+      toast.error(res.error || "Failed to save PIN");
+    } else {
+      toast.success("Security PIN saved! You can now sign in with your PIN.");
+      setPinValue("");
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -272,6 +292,34 @@ export function ProfileManager({
               </div>
             )}
           </div>
+
+          <form onSubmit={handleSetPin} className="rounded-2xl bg-card border border-border p-6 space-y-3 shadow-sm">
+            <div className="flex items-center gap-2 font-semibold text-sm">
+              <KeyRound className="w-4 h-4 text-blue-600" />
+              <span>Login Security PIN</span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Set a 4–6 digit PIN to sign in quickly on web and mobile without waiting for OTP.
+            </p>
+            <div className="flex items-center gap-2">
+              <input
+                type="password"
+                inputMode="numeric"
+                maxLength={6}
+                placeholder="4–6 digit PIN"
+                value={pinValue}
+                onChange={(e) => setPinValue(e.target.value.replace(/\D/g, ""))}
+                className="flex-1 h-10 px-3 rounded-xl border border-input bg-background text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              />
+              <button
+                type="submit"
+                disabled={savingPin || pinValue.length < 4}
+                className="px-4 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition disabled:opacity-50"
+              >
+                {savingPin ? "Saving..." : "Save PIN"}
+              </button>
+            </div>
+          </form>
 
           <form action={customerLogoutAction} className="rounded-2xl bg-card border border-border p-5">
             <button

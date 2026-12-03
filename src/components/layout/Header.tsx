@@ -12,6 +12,7 @@ import {
   IndianRupee,
   HeadphonesIcon,
   ChevronDown,
+  Menu,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
@@ -43,9 +44,11 @@ export interface AdminAlertItem {
 export function Header({
   adminUser = { username: "admin", role: "admin" },
   initialAlerts = [],
+  onMenuClick,
 }: {
   adminUser?: AdminUserMeta;
   initialAlerts?: AdminAlertItem[];
+  onMenuClick?: () => void;
 }) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
@@ -58,11 +61,21 @@ export function Header({
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
-    router.push(`/admin/applications?q=${encodeURIComponent(searchQuery.trim())}`);
+    router.push(`/admindashboard/applications?q=${encodeURIComponent(searchQuery.trim())}`);
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-slate-200 bg-white px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-3 border-b border-slate-200 bg-white dark:bg-card dark:border-border px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+      {onMenuClick && (
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open admin menu"
+          className="lg:hidden p-2 -ml-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+      )}
       <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
         <form onSubmit={handleSearch} className="relative flex flex-1">
           <label htmlFor="search-field" className="sr-only">
@@ -148,7 +161,7 @@ export function Header({
                 asChild
                 className="cursor-pointer text-center justify-center text-xs font-medium text-primary"
               >
-                <Link href="/admin/audit-logs">View Full Audit Log</Link>
+                <Link href="/admindashboard/audit-logs">View Full Audit Log</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -189,19 +202,19 @@ export function Header({
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild className="cursor-pointer">
-                <Link href="/admin/settings" className="flex items-center">
+                <Link href="/admindashboard/settings" className="flex items-center">
                   <Sliders className="mr-2 h-4 w-4" />
                   <span>Platform Settings</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <Link href="/admin/audit-logs" className="flex items-center">
+                <Link href="/admindashboard/audit-logs" className="flex items-center">
                   <FileText className="mr-2 h-4 w-4" />
                   <span>Audit Trail</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer">
-                <Link href="/admin/support" className="flex items-center">
+                <Link href="/admindashboard/support" className="flex items-center">
                   <HeadphonesIcon className="mr-2 h-4 w-4" />
                   <span>Support Desk</span>
                 </Link>

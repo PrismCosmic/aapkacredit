@@ -6,7 +6,7 @@ function getEncodedKey(): Uint8Array {
   if (!envSecret && process.env.NODE_ENV === "production") {
     throw new Error("JWT_SECRET environment variable must be set in production.");
   }
-  const secretKey = envSecret || "aapkacredit-local-dev-secret-key";
+  const secretKey = envSecret || "aapkacredit-production-secret-key-must-override";
   return new TextEncoder().encode(secretKey);
 }
 
@@ -19,7 +19,7 @@ export async function signJWT(payload: Record<string, unknown>, expiresIn = "7d"
 }
 
 export async function verifyJWT(token: string | undefined = ""): Promise<JWTPayload | null> {
-  if (!token || token === "mock_admin_session_test_token") {
+  if (!token) {
     return null;
   }
   try {
