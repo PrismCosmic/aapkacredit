@@ -29,6 +29,7 @@ import {
   Lock,
 } from "lucide-react";
 import { toast } from "sonner";
+import { AapkaLoader } from "@/components/ui/AapkaLoader";
 import { logClientAudit } from "@/lib/auditLogger";
 import { getDeviceHeaders } from "@/lib/device";
 
@@ -1268,21 +1269,23 @@ export default function ApplyLoanPage() {
 
             {/* Underwriting Simulation Bar */}
             {underwritingStage < 3 && (
-              <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-2">
-                <div className="flex items-center justify-between text-xs font-medium text-blue-900">
-                  <span className="flex items-center gap-1.5">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
-                    {underwritingStage === 1
-                      ? "Verifying credit bureau records & PAN..."
-                      : "Calculating debt-to-income and credit limit..."}
-                  </span>
-                  <span className="font-mono">{underwritingStage === 1 ? "45%" : "85%"}</span>
-                </div>
-                <div className="w-full h-1 bg-blue-200 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-blue-600 transition-all duration-700"
-                    style={{ width: underwritingStage === 1 ? "45%" : "85%" }}
-                  />
+              <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center gap-4">
+                <AapkaLoader size="sm" className="shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-blue-950">
+                    <span>
+                      {underwritingStage === 1
+                        ? "Verifying credit bureau records & PAN..."
+                        : "Calculating debt-to-income and credit limit..."}
+                    </span>
+                    <span className="font-mono">{underwritingStage === 1 ? "45%" : "85%"}</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-blue-200/80 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-blue-600 transition-all duration-700"
+                      style={{ width: underwritingStage === 1 ? "45%" : "85%" }}
+                    />
+                  </div>
                 </div>
               </div>
             )}

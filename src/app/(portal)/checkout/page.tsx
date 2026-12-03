@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RazorpayCheckoutButton } from "@/components/payments/RazorpayCheckoutButton";
+import { AapkaLoader } from "@/components/ui/AapkaLoader";
 import {
   ShieldCheck,
   CreditCard,
   CheckCircle2,
   Lock,
   ArrowRight,
-  Loader2,
   AlertCircle,
 } from "lucide-react";
 
@@ -126,9 +126,11 @@ export default function CheckoutPage() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl bg-card border border-border p-12 flex items-center justify-center gap-2 text-muted-foreground">
-          <Loader2 className="w-5 h-5 animate-spin" />
-          <span>Loading your loan details...</span>
+        <div className="rounded-2xl bg-card border border-border p-12 flex items-center justify-center">
+          <AapkaLoader
+            size="md"
+            label="Loading your loan repayment details..."
+          />
         </div>
       ) : loans.length === 0 ? (
         <div className="rounded-2xl bg-card border border-border p-10 text-center space-y-3">

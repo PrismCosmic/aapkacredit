@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { RazorpayCheckoutButton } from "@/components/payments/RazorpayCheckoutButton";
+import { AapkaLoader } from "@/components/ui/AapkaLoader";
 import { getDeviceHeaders } from "@/lib/device";
 import { logClientAudit } from "@/lib/auditLogger";
 
@@ -199,9 +200,12 @@ export default function ApplicationStatusPage() {
 
   if (loading) {
     return (
-      <div className="max-w-3xl mx-auto py-16 flex flex-col items-center justify-center gap-3 text-muted-foreground">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-        <span className="text-sm font-medium">Connecting to AapkaCredit secure services...</span>
+      <div className="max-w-3xl mx-auto py-16 flex items-center justify-center">
+        <AapkaLoader
+          size="lg"
+          label="Connecting to AapkaCredit Secure Services"
+          sublabel="Syncing sanction offer, KFS & disbursal status"
+        />
       </div>
     );
   }
