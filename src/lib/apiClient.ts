@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { API_URL } from "./env";
 import {
   mockStats,
   mockAnalytics,
@@ -14,7 +15,6 @@ import {
   mockDossiers,
 } from "./mockAdminData";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 // Disconnect mode flag (can be explicitly enabled with ADMIN_DISCONNECTED_MODE=true for offline development)
 const IS_DISCONNECTED_TEST_MODE = process.env.ADMIN_DISCONNECTED_MODE === "true";
 

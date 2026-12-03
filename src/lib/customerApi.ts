@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { verifyCustomerJWT } from "@/lib/auth";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+import { API_URL } from "@/lib/env";
 
 export interface CustomerUser {
   id?: string;

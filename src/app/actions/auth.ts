@@ -1,9 +1,8 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+import { API_URL } from "@/lib/env";
 
 export async function loginAction(_prevState: unknown, formData: FormData) {
   const username = (formData.get("username") as string | null)?.trim() || "";
@@ -15,12 +14,19 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
 
   let res: Response;
   try {
+    const reqHeaders = await headers();
+    const fwdHeaders: Record<string, string> = { "Content-Type": "application/json" };
+    const ip = reqHeaders.get("x-forwarded-for") || reqHeaders.get("x-real-ip");
+    if (ip) fwdHeaders["X-Forwarded-For"] = ip;
+    const ua = reqHeaders.get("user-agent");
+    if (ua) fwdHeaders["User-Agent"] = ua;
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
     res = await fetch(`${API_URL}/auth/admin-login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: fwdHeaders,
       body: JSON.stringify({ username, password }),
       signal: controller.signal,
       cache: "no-store",
