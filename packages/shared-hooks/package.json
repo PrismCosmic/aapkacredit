@@ -1,0 +1,16 @@
+{
+  "name": "@aapkacredit/shared-hooks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./use-mobile": "./src/use-mobile.tsx",
+    "./*": "./src/*.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

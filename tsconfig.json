@@ -19,7 +19,13 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@aapkacredit/shared-ui": ["./packages/shared-ui/src"],
+      "@aapkacredit/shared-ui/*": ["./packages/shared-ui/src/*"],
+      "@aapkacredit/shared-utils": ["./packages/shared-utils/src"],
+      "@aapkacredit/shared-utils/*": ["./packages/shared-utils/src/*"],
+      "@aapkacredit/shared-hooks": ["./packages/shared-hooks/src"],
+      "@aapkacredit/shared-hooks/*": ["./packages/shared-hooks/src/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

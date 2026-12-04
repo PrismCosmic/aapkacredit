@@ -65,6 +65,9 @@ const LOAN_PURPOSES = [
 ];
 
 const EMPLOYMENT_TYPES = ["Salaried", "Self-Employed", "Business Owner"];
+
+const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+const IFSC_REGEX = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 const SALARY_MODES = ["Direct Bank Transfer", "Cheque", "Cash"];
 const GENDERS = ["Male", "Female", "Other"];
 
@@ -98,8 +101,10 @@ export default function ApplyLoanPage() {
   // Verification Flags
   const [isVerifyingPan, setIsVerifyingPan] = useState(false);
   const [isPanVerified, setIsPanVerified] = useState(false);
+  const [isPanFormatValid, setIsPanFormatValid] = useState(false);
   const [isVerifyingBank, setIsVerifyingBank] = useState(false);
   const [isBankVerified, setIsBankVerified] = useState(false);
+  const [isBankFormatValid, setIsBankFormatValid] = useState(false);
 
   // Form Fields
   const [formData, setFormData] = useState({
@@ -632,7 +637,6 @@ export default function ApplyLoanPage() {
         {/* ── Desktop Horizontal Stepper ── */}
         <div className="hidden sm:flex items-center justify-between text-xs">
           {STEPS.map((s) => {
-            const Icon = s.icon;
             const isDone = step > s.num;
             const isCurrent = step === s.num;
             return (
@@ -854,15 +858,21 @@ export default function ApplyLoanPage() {
                   maxLength={10}
                   value={formData.pan}
                   onChange={(e) => {
-                    setFormData((prev) => ({ ...prev, pan: e.target.value.toUpperCase() }));
+                    const val = e.target.value.toUpperCase();
+                    setFormData((prev) => ({ ...prev, pan: val }));
                     setIsPanVerified(false);
+                    setIsPanFormatValid(PAN_REGEX.test(val));
                   }}
                   placeholder="ABCDE1234F"
                   className="flex-1 h-11 px-3.5 rounded-xl border border-slate-200 bg-white font-mono text-sm tracking-wider uppercase text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
                 />
+                <div className="text-xs text-slate-500 mt-1">
+                  {formData.pan.length > 0 ? `${formData.pan.length}/10 chars` : "10 chars"}
+                  {formData.pan.length > 0 && formData.pan.length < 10 && " — incomplete"}
+                </div>
                 <button
                   type="button"
-                  disabled={isVerifyingPan || isPanVerified || formData.pan.length < 10}
+                  disabled={isVerifyingPan || isPanVerified || !isPanFormatValid || formData.pan.length < 10}
                   onClick={handleVerifyPan}
                   className="px-4 h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition disabled:opacity-50 shrink-0"
                 >
@@ -883,15 +893,16 @@ export default function ApplyLoanPage() {
                 value={formData.aadhaar
                   .replace(/\D/g, "")
                   .replace(/(\d{4})(?=\d)/g, "$1 ")}
-                onChange={(e) =>
-                  setFormData((prev) => ({
-                    ...prev,
-                    aadhaar: e.target.value.replace(/\D/g, "").slice(0, 12),
-                  }))
-                }
+                onChange={(e) => {
+                  const clean = e.target.value.replace(/\D/g, "").slice(0, 12);
+                  setFormData((prev) => ({ ...prev, aadhaar: clean }));
+                }}
                 placeholder="XXXX XXXX XXXX"
                 className="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-white font-mono text-sm tracking-widest text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
               />
+              <div className="text-xs text-slate-500 mt-1">
+                {formData.aadhaar.length > 0 ? `${formData.aadhaar.length}/12 digits` : "12 digits"}
+              </div>
             </div>
 
             {/* DOB & Gender */}
@@ -1033,6 +1044,9 @@ export default function ApplyLoanPage() {
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">
                   ₹
                 </span>
+                <div className="text-xs text-slate-500 mt-1">
+                  {formData.monthlyIncome.length > 0 ? `${formData.monthlyIncome.length}/5 digits (min ₹10K)` : "5 digits (min ₹10K)"}
+                </div>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -1103,6 +1117,9 @@ export default function ApplyLoanPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-slate-700 block">Bank Account Number</label>
+                <div className="text-xs text-slate-500 mt-1">
+                  {formData.accountNumber.length > 0 ? `${formData.accountNumber.length}/9–18 digits` : "9–18 digits"}
+                </div>
                 <input
                   type="password"
                   inputMode="numeric"
@@ -1154,15 +1171,21 @@ export default function ApplyLoanPage() {
                   maxLength={11}
                   value={formData.ifsc}
                   onChange={(e) => {
-                    setFormData((prev) => ({ ...prev, ifsc: e.target.value.toUpperCase() }));
+                    const val = e.target.value.toUpperCase();
+                    setFormData((prev) => ({ ...prev, ifsc: val }));
                     setIsBankVerified(false);
+                    setIsBankFormatValid(IFSC_REGEX.test(val));
                   }}
                   placeholder="HDFC0001234"
                   className="flex-1 h-11 px-3.5 rounded-xl border border-slate-200 bg-white font-mono text-sm tracking-wider uppercase text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
                 />
+                <div className="text-xs text-slate-500 mt-1">
+                  {formData.ifsc.length > 0 ? `${formData.ifsc.length}/11 characters` : "11 characters"}
+                  {formData.ifsc.length > 0 && !IFSC_REGEX.test(formData.ifsc) && " (expected format: HHH0SSSXXX)"}
+                </div>
                 <button
                   type="button"
-                  disabled={isVerifyingBank || isBankVerified || formData.ifsc.length < 11}
+                  disabled={isVerifyingBank || isBankVerified || !isBankFormatValid || formData.ifsc.length < 11}
                   onClick={handleVerifyBank}
                   className="px-4 h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition disabled:opacity-50 shrink-0"
                 >

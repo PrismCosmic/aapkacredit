@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["three"],
+  transpilePackages: [
+    "three",
+    "@aapkacredit/shared-ui",
+    "@aapkacredit/shared-utils",
+    "@aapkacredit/shared-hooks",
+  ],
   images: {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",

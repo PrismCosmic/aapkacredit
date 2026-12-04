@@ -13,7 +13,7 @@
     "react/no-unknown-property": "error",
     "import/no-extraneous-dependencies": ["error", { "devDependencies": ["**/__tests__/**"] }]
   },
-  "ignores": [
+  "ignorePatterns": [
     ".next/",
     ".turbo/"
   ]
