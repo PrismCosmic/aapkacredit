@@ -1,11 +1,7 @@
 "use client";
-import { motion, type Variants, useScroll, useTransform } from "framer-motion";
-import { useRef, type ReactNode } from "react";
 
-const variants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
+import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export function Reveal({
   children,
@@ -18,68 +14,76 @@ export function Reveal({
   className?: string;
   as?: "div" | "section" | "li" | "span";
 }) {
-  const Comp = motion[as] as typeof motion.div;
-  return (
-    <Comp
-      className={className}
-      variants={variants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
-    >
-      {children}
-    </Comp>
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            return;
+          }
+        }
+        setVisible(false);
+      },
+      { rootMargin: "0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return createElement(
+    as,
+    {
+      ref,
+      className: cn(
+        "transition-[opacity,transform] duration-500 ease-out",
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
+        className
+      ),
+      style: delay ? { transitionDelay: `${delay}s` } : undefined,
+    },
+    children
   );
 }
 
 export function StaggerGroup({
   children,
   className,
-  stagger = 0.08,
 }: {
   children: ReactNode;
   className?: string;
   stagger?: number;
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: stagger } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
-export const itemVariants: Variants = variants;
+export const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
+};
 
 export function Parallax({
   children,
   className,
-  offset = 50,
 }: {
   children: ReactNode;
   className?: string;
   offset?: number;
 }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
-
-  return (
-    <motion.div ref={ref} className={className} style={{ y }}>
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

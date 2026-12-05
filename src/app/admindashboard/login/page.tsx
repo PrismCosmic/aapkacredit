@@ -1,7 +1,7 @@
 import { AdminLoginForm } from "@/components/auth/AdminLoginForm";
 
 export const metadata = {
-  title: "Admin Login | Aapka Credit",
+  title: "Admin Login",
   description: "Sign in to the Aapka Credit operations admin dashboard",
 };
 

@@ -5,7 +5,7 @@ import type { AdminAlertItem, AdminUserMeta } from "@/components/layout/Header";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard | Apka Credit",
+  title: "Admin Dashboard",
   description: "Apka Credit Admin Dashboard",
 };
 
@@ -36,32 +36,48 @@ export default async function AdminRootLayout({
     fetchApi("/admin/stats").catch(() => null),
   ]);
 
-  const disbursements = Array.isArray(disbRes?.data)
-    ? disbRes.data
+  interface DisbursementAlertRow {
+    id: string;
+    status?: string;
+    customer_name?: string;
+    loan_id?: string;
+    amount?: number;
+  }
+
+  interface TicketAlertRow {
+    id: string;
+    status?: string;
+    customer_name?: string;
+    subject?: string;
+    priority?: string;
+  }
+
+  const disbursements: DisbursementAlertRow[] = Array.isArray(disbRes?.data)
+    ? (disbRes.data as DisbursementAlertRow[])
     : Array.isArray(disbRes)
-    ? disbRes
+    ? (disbRes as DisbursementAlertRow[])
     : [];
   const failedDisb = disbursements.filter(
-    (d: any) => d.status === "FAILED" || d.status === "PENDING"
+    (d) => d.status === "FAILED" || d.status === "PENDING"
   );
-  failedDisb.slice(0, 2).forEach((d: any) => {
+  failedDisb.slice(0, 2).forEach((d) => {
     alerts.push({
       id: `disb-${d.id}`,
       title: d.status === "FAILED" ? "Failed IMPS Payout" : "Pending Payout",
       desc: `${d.customer_name || d.loan_id} — ₹${Number(d.amount || 0).toLocaleString("en-IN")}`,
-      time: d.status,
+      time: d.status || "PENDING",
       type: "alert",
       href: "/admindashboard/disbursements",
     });
   });
 
-  const tickets = Array.isArray(ticketRes?.data)
-    ? ticketRes.data
+  const tickets: TicketAlertRow[] = Array.isArray(ticketRes?.data)
+    ? (ticketRes.data as TicketAlertRow[])
     : Array.isArray(ticketRes)
-    ? ticketRes
+    ? (ticketRes as TicketAlertRow[])
     : [];
-  const openTickets = tickets.filter((t: any) => t.status === "OPEN");
-  openTickets.slice(0, 2).forEach((t: any) => {
+  const openTickets = tickets.filter((t) => t.status === "OPEN");
+  openTickets.slice(0, 2).forEach((t) => {
     alerts.push({
       id: `tkt-${t.id}`,
       title: `Open Ticket #${t.id}`,

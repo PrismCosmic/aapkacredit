@@ -1,13 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import blacklogo from "@/assets/blacklogo.svg";
-import { ShieldCheck, MapPin, Phone, Mail, Award, Lock, ExternalLink } from "lucide-react";
+import { ShieldCheck, MapPin, Phone, Mail, Lock, ExternalLink } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800 [content-visibility:auto] [contain-intrinsic-size:1px_520px]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Top Partner Disclosure Strip */}

@@ -3,25 +3,27 @@ import { Hero } from "@/components/landing/Hero";
 import { LendingPartners } from "@/components/landing/LendingPartners";
 import { TrustPillars } from "@/components/landing/TrustPillars";
 import { LoanProducts } from "@/components/landing/LoanProducts";
-import { EligibilityCalculator } from "@/components/landing/EligibilityCalculator";
-import { Features } from "@/components/landing/Features";
-import { CreditScoreCheck } from "@/components/landing/CreditScoreCheck";
-import { DashboardShowcase } from "@/components/landing/DashboardShowcase";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { Security } from "@/components/landing/Security";
-import { MobileAppShowcase } from "@/components/landing/MobileAppShowcase";
-import { Education } from "@/components/landing/Education";
-import { Stats } from "@/components/landing/Stats";
-import { Testimonials } from "@/components/landing/Testimonials";
 import { HomepageSeoContent } from "@/components/landing/HomepageSeoContent";
 import { Faq } from "@/components/landing/Faq";
-import { FinalCta } from "@/components/landing/FinalCta";
-import { Contact } from "@/components/landing/Contact";
-import { StickyApplyBar } from "@/components/landing/StickyApplyBar";
+import {
+  LazyEligibilityCalculator,
+  LazyFeatures,
+  LazyCreditScoreCheck,
+  LazyHowItWorks,
+  LazyDashboardShowcase,
+  LazySecurity,
+  LazyMobileAppShowcase,
+  LazyEducation,
+  LazyStats,
+  LazyTestimonials,
+  LazyFinalCta,
+  LazyContact,
+  LazyStickyApplyBar,
+} from "@/components/landing/LazyLandingWidgets";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Instant Loans & Credit | Aapka Credit India",
+  title: { absolute: "Instant Loans & Credit | Aapka Credit India" },
   description:
     "Get instant personal, business & education loans up to ₹50L. Check eligibility in seconds — zero credit score impact. Zero hidden fees. Powered by Aapka Credit.",
   alternates: {
@@ -44,24 +46,26 @@ export default function Home() {
       <Hero />
       <LendingPartners />
       <TrustPillars />
-      <LoanProducts />
-      <EligibilityCalculator />
-      <Features />
-      <CreditScoreCheck />
-      <HowItWorks />
-      <DashboardShowcase />
-      <Security />
-      <MobileAppShowcase />
-      <Education />
-      <Stats />
-      <Testimonials />
+      <div className="[&>*]:[content-visibility:auto] [&>*]:[contain-intrinsic-size:1px_650px]">
+        <LoanProducts />
+        <LazyEligibilityCalculator />
+        <LazyFeatures />
+        <LazyCreditScoreCheck />
+        <LazyHowItWorks />
+        <LazyDashboardShowcase />
+        <LazySecurity />
+        <LazyMobileAppShowcase />
+        <LazyEducation />
+        <LazyStats />
+        <LazyTestimonials />
 
-      <HomepageSeoContent />
+        <HomepageSeoContent />
 
-      <Faq />
-      <FinalCta />
-      <Contact />
-      <StickyApplyBar />
+        <Faq />
+        <LazyFinalCta />
+        <LazyContact />
+      </div>
+      <LazyStickyApplyBar />
     </>
   );
 }

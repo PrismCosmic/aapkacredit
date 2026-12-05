@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Regulatory Compliance | Aapka Credit",
+  title: "Regulatory Compliance",
   description: "Information regarding Aapka Credit's compliance with Money Lending License regulations and data protection laws.",
   alternates: {
     canonical: "https://aapkacredit.com/compliance",

@@ -172,7 +172,7 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
     }
 
     return data;
-  } catch (err: any) {
+  } catch (err: unknown) {
     const isSensitiveUnderwriting =
       endpoint.includes("/dossier") ||
       endpoint.includes("/audit") ||
@@ -182,7 +182,8 @@ export async function fetchApi(endpoint: string, options: RequestInit = {}) {
 
     // Underwriting and financial mutations must FAIL CLOSED to prevent approving real loans on unverified data
     if (isSensitiveUnderwriting && !IS_DISCONNECTED_TEST_MODE) {
-      throw new Error(`Live backend connection failed: ${err.message || "Underwriting and disbursement operations must fail closed."}`);
+      const msg = err instanceof Error ? err.message : "Underwriting and disbursement operations must fail closed.";
+      throw new Error(`Live backend connection failed: ${msg}`);
     }
 
     if (IS_DISCONNECTED_TEST_MODE) {

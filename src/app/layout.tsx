@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
-import Script from "next/script";
+import { Inter } from "next/font/google";
+import { DeferredAnalytics } from "@/components/analytics/DeferredAnalytics";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "./providers";
 import { COMPANY } from "@/lib/company";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "optional" });
 
 // ─── Site-wide constants ─────────────────────────────────────────────────────
 const SITE_URL = "https://aapkacredit.com";
@@ -218,7 +217,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* ✅ Organization + FinancialService Schema */}
         <script
@@ -230,28 +229,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-
-        {/* ✅ Google Analytics 4 (Placed directly in <head> as requested by Google) */}
-        {GA4_ID && GA4_ID.startsWith("G-") && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA4_ID}', {
-                  page_path: window.location.pathname,
-                  send_page_view: true,
-                  cookie_flags: 'SameSite=None;Secure',
-                });
-              `}
-            </Script>
-          </>
-        )}
       </head>
       <body
         className="relative min-h-screen bg-background text-foreground antialiased"
@@ -261,7 +238,7 @@ export default function RootLayout({
           {children}
           <Toaster />
         </Providers>
-
+        {GA4_ID && GA4_ID.startsWith("G-") ? <DeferredAnalytics gaId={GA4_ID} /> : null}
       </body>
     </html>
   );

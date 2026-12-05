@@ -42,7 +42,7 @@ export interface CustomerLoanSummary {
   created_at?: string | null;
 }
 
-async function fetchCustomerBackend<T = any>(
+async function fetchCustomerBackend<T = unknown>(
   path: string
 ): Promise<{ ok: boolean; status: number; data: T | null; error?: string }> {
   const token = (await cookies()).get("customer_session")?.value;
@@ -80,12 +80,44 @@ async function fetchCustomerBackend<T = any>(
   }
 }
 
+export interface DashboardSummaryData {
+  mode?: string;
+  user?: CustomerUser;
+  loan?: {
+    id?: string;
+    sanctioned_amount?: number;
+    approved_amount?: number;
+    status?: string;
+    [key: string]: unknown;
+  };
+  next_emi?: {
+    amount?: number;
+    due_date?: string;
+    [key: string]: unknown;
+  };
+  repayment_summary?: {
+    outstanding_balance?: number;
+    [key: string]: unknown;
+  };
+  credit_score_preview?: {
+    score?: number;
+    band?: string;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export interface CustomerBankAccountsData {
+  bank_accounts?: Array<Record<string, unknown>>;
+  [key: string]: unknown;
+}
+
 export async function fetchCustomerMe() {
   return fetchCustomerBackend<CustomerUser>("/users/me");
 }
 
 export async function fetchDashboardSummary() {
-  return fetchCustomerBackend<any>("/loans/dashboard-summary");
+  return fetchCustomerBackend<DashboardSummaryData>("/loans/dashboard-summary");
 }
 
 export async function fetchCustomerLoans() {
@@ -97,7 +129,7 @@ export async function fetchCustomerLoans() {
 }
 
 export async function fetchLoanById(loanId: string) {
-  return fetchCustomerBackend<any>(`/loans/${encodeURIComponent(loanId)}`);
+  return fetchCustomerBackend<Record<string, unknown>>(`/loans/${encodeURIComponent(loanId)}`);
 }
 
 export async function fetchCustomerNotifications() {
@@ -109,9 +141,9 @@ export async function fetchCustomerNotifications() {
 }
 
 export async function fetchCustomerCreditScore() {
-  return fetchCustomerBackend<any>("/users/credit-score");
+  return fetchCustomerBackend<Record<string, unknown>>("/users/credit-score");
 }
 
 export async function fetchCustomerBankAccounts() {
-  return fetchCustomerBackend<any>("/users/bank-accounts");
+  return fetchCustomerBackend<CustomerBankAccountsData>("/users/bank-accounts");
 }

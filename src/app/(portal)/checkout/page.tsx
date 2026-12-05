@@ -35,7 +35,7 @@ export default function CheckoutPage() {
   const [selectedLoanId, setSelectedLoanId] = useState<string>("");
   const [paymentType, setPaymentType] = useState<"emi" | "fee">("emi");
   const [amount, setAmount] = useState<number>(0);
-  const [lastPayment, setLastPayment] = useState<any>(null);
+  const [lastPayment, setLastPayment] = useState<{ payment_id?: string; order_id?: string } | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {

@@ -1,5 +1,3 @@
-"use client";
-
 import { ShieldCheck, Lock, Zap, Clock, CheckCircle2 } from "lucide-react";
 
 const pillars = [

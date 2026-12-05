@@ -10,7 +10,6 @@ import {
   Star,
   Lock,
   ChevronRight,
-  ShieldCheck,
   Clock,
   CreditCard,
   Briefcase,
@@ -49,6 +48,9 @@ export function Hero() {
   const interestRate = 10.49; // 10.49% p.a.
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const timer = setInterval(() => {
       setTickerIdx((prev) => (prev + 1) % liveDisbursals.length);
     }, 3500);

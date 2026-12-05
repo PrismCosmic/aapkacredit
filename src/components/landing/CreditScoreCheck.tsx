@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Gauge, CheckCircle2, ArrowRight, Lock, Sparkles, TrendingUp, ShieldCheck } from "lucide-react";
+import { Gauge, CheckCircle2, ArrowRight, Lock, Sparkles } from "lucide-react";
 
 export function CreditScoreCheck() {
   const router = useRouter();

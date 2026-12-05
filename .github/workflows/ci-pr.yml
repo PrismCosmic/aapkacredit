@@ -1,0 +1,57 @@
+name: Web E2E & Lighthouse CI
+
+on:
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  web-qa:
+    runs-on: ubuntu-latest
+    env:
+      JWT_SECRET: ci-pr-web-jwt-secret-key-at-least-32-chars
+      ADMIN_JWT_SECRET: ci-pr-admin-jwt-secret-key-at-least-32
+      NEXT_PUBLIC_RAZORPAY_KEY_ID: rzp_test_ci_key
+      RAZORPAY_KEY_ID: rzp_test_ci_key
+      RAZORPAY_KEY_SECRET: rzp_test_qa_secret_key
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck & ESLint
+        run: |
+          npx tsc --noEmit
+          npm run lint
+
+      - name: Production Next.js build
+        run: npx next build
+
+      - name: Install Playwright Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E across mobile, tablet, and desktop viewports
+        run: npx playwright test --reporter=list
+
+      - name: Run Lighthouse audits on / and /calculator
+        run: |
+          npx next start -H 127.0.0.1 -p 3102 &
+          NEXT_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3102/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          npx lighthouse http://127.0.0.1:3102/ --output=json --output-path=./lighthouse-home.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,seo
+          npx lighthouse http://127.0.0.1:3102/calculator --output=json --output-path=./lighthouse-calc.json --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,seo
+          kill "$NEXT_PID"

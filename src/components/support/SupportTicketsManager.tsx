@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -19,26 +18,49 @@ import {
 import {
   LifeBuoy,
   Search,
-  MessageSquare,
   Send,
   CheckCircle2,
   Clock,
   AlertCircle,
   Paperclip,
-  User,
   ShieldCheck,
-  ChevronRight,
-  Filter
 } from "lucide-react";
 import { toast } from "sonner";
 import { replySupportTicketAction, updateTicketStatusAction } from "@/app/actions/admin";
 
-export function SupportTicketsManager({ initialTickets, meta }: { initialTickets: any[]; meta?: any }) {
-  const [tickets, setTickets] = useState(initialTickets || []);
+export interface SupportTicketMessage {
+  id: string;
+  sender: string;
+  text: string;
+  timestamp: string;
+}
+
+export interface SupportTicket {
+  id: string;
+  customer_name: string;
+  mobile: string;
+  subject: string;
+  category?: string;
+  priority?: string;
+  status: string;
+  created_at?: string;
+  has_attachment?: boolean;
+  attachment_name?: string;
+  attachment_url?: string;
+  messages?: SupportTicketMessage[];
+}
+
+export function SupportTicketsManager({
+  initialTickets,
+}: {
+  initialTickets: SupportTicket[];
+  meta?: Record<string, unknown>;
+}) {
+  const [tickets, setTickets] = useState<SupportTicket[]>(initialTickets || []);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [previewAttachment, setPreviewAttachment] = useState<{ name: string; url?: string } | null>(null);
-  const [selectedTicket, setSelectedTicket] = useState<any>(initialTickets?.[0] || null);
+  const [selectedTicket, setSelectedTicket] = useState<SupportTicket | null>(initialTickets?.[0] || null);
   const [replyText, setReplyText] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -68,11 +90,15 @@ export function SupportTicketsManager({ initialTickets, meta }: { initialTickets
           text: replyText,
           timestamp: new Date().toISOString(),
         };
-        setSelectedTicket((prev: any) => ({
-          ...prev,
-          status: "IN_PROGRESS",
-          messages: [...(prev.messages || []), newMsg],
-        }));
+        setSelectedTicket((prev) =>
+          prev
+            ? {
+                ...prev,
+                status: "IN_PROGRESS",
+                messages: [...(prev.messages || []), newMsg],
+              }
+            : null
+        );
         setTickets((prev) =>
           prev.map((t) =>
             t.id === selectedTicket.id
@@ -103,7 +129,7 @@ export function SupportTicketsManager({ initialTickets, meta }: { initialTickets
       });
       if (res.success) {
         toast.success(`Ticket status updated to ${newStatus}`);
-        setSelectedTicket((prev: any) => ({ ...prev, status: newStatus }));
+        setSelectedTicket((prev) => (prev ? { ...prev, status: newStatus } : null));
         setTickets((prev) =>
           prev.map((t) => (t.id === selectedTicket.id ? { ...t, status: newStatus } : t))
         );
@@ -303,7 +329,7 @@ export function SupportTicketsManager({ initialTickets, meta }: { initialTickets
 
                 {/* Messages Feed */}
                 <div className="p-4 space-y-3 max-h-[320px] overflow-y-auto">
-                  {selectedTicket.messages?.map((msg: any) => {
+                  {selectedTicket.messages?.map((msg) => {
                     const isAgent = msg.sender === "agent";
                     return (
                       <div

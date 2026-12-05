@@ -40,11 +40,26 @@ const STATUS_GROUPS: Record<string, string[]> = {
   REJECTED: ["REJECTED", "CANCELLED", "COOLING_OFF_CANCELLED", "CLOSED"],
 };
 
+export interface RawApplicationItem {
+  id: string;
+  user_name?: string;
+  user_id?: string;
+  user_mobile?: string;
+  approved_amount?: number;
+  requested_amount?: number;
+  tenure_months?: number;
+  risk_score?: string;
+  current_step?: string;
+  status?: string;
+  created_at?: string;
+  cibil_score?: number;
+}
+
 export function ApplicationQueueTable({
   initialApplications = [],
   initialQuery = "",
 }: {
-  initialApplications?: any[];
+  initialApplications?: RawApplicationItem[];
   initialQuery?: string;
 }) {
   const [search, setSearch] = useState(initialQuery);
@@ -53,7 +68,7 @@ export function ApplicationQueueTable({
   const [showFilters, setShowFilters] = useState(true);
 
   const applications = useMemo(() => {
-    return initialApplications.map((app: any) => ({
+    return initialApplications.map((app) => ({
       id: String(app.id),
       user: app.user_name || app.user_id || "Applicant",
       mobile: app.user_mobile || "N/A",

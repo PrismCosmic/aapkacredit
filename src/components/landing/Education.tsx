@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { BookOpen, TrendingUp, Calculator, HandCoins, Heart, ArrowRight } from "lucide-react";
+import { BookOpen, TrendingUp, Calculator, HandCoins, ArrowRight } from "lucide-react";
 
 const articles = [
   {

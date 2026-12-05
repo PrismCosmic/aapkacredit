@@ -10,7 +10,26 @@
     "no-restricted-globals": ["error", "event"],
     "react/prop-types": "off",
     "react/jsx-no-useless-fragment": "error",
-    "react/no-unknown-property": "error",
+    "react/no-unknown-property": [
+      "error",
+      {
+        "ignore": [
+          "args",
+          "transparent",
+          "wireframe",
+          "position",
+          "toneMapped",
+          "intensity",
+          "metalness",
+          "roughness",
+          "clearcoat",
+          "clearcoatRoughness",
+          "reflectivity",
+          "emissive",
+          "emissiveIntensity"
+        ]
+      }
+    ],
     "import/no-extraneous-dependencies": ["error", { "devDependencies": ["**/__tests__/**"] }]
   },
   "ignorePatterns": [

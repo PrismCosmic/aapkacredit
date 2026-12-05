@@ -22,7 +22,14 @@ const defaultRevenueData = [
   { name: "Oct", revenue: 4850000 },
 ];
 
-export function TrendCharts({ initialTrends }: { initialTrends?: any[] }) {
+export interface MonthlyTrendPoint {
+  month: string;
+  applications: number;
+  collections: number;
+  disbursements?: number;
+}
+
+export function TrendCharts({ initialTrends }: { initialTrends?: MonthlyTrendPoint[] }) {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -30,7 +37,7 @@ export function TrendCharts({ initialTrends }: { initialTrends?: any[] }) {
   }, []);
 
   const applicationData = initialTrends
-    ? initialTrends.map((t: any) => ({
+    ? initialTrends.map((t) => ({
         name: t.month,
         total: t.applications,
         approved: Math.round(t.applications * 0.78),
@@ -38,7 +45,7 @@ export function TrendCharts({ initialTrends }: { initialTrends?: any[] }) {
     : defaultApplicationData;
 
   const revenueData = initialTrends
-    ? initialTrends.map((t: any) => ({
+    ? initialTrends.map((t) => ({
         name: t.month,
         revenue: t.collections,
       }))
@@ -126,7 +133,7 @@ export function TrendCharts({ initialTrends }: { initialTrends?: any[] }) {
               <Tooltip
                 cursor={{ fill: "rgba(15, 23, 42, 0.04)" }}
                 contentStyle={{ backgroundColor: "#0F172A", borderColor: "#1E293B", borderRadius: "8px", color: "#F8FAFC", fontSize: "12px" }}
-                formatter={(val: any) => [`₹${Number(val).toLocaleString("en-IN")}`, "Collections"]}
+                formatter={(val) => [`₹${Number(val ?? 0).toLocaleString("en-IN")}`, "Collections"]}
               />
               <Bar dataKey="revenue" fill="#2563EB" radius={[4, 4, 0, 0]} />
             </BarChart>

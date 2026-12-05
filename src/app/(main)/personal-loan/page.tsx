@@ -6,7 +6,7 @@ import { MagneticButton } from "@/components/fx/MagneticButton";
 import { CheckCircle2, IndianRupee, Clock, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Instant Personal Loan Online - Check Eligibility | Aapka Credit",
+  title: "Instant Personal Loan Online - Check Eligibility",
   description: "Get an instant personal loan up to ₹40 Lakhs with Aapka Credit. Low interest rates, minimal documentation, and quick disbursal. Check your eligibility now.",
   keywords: ["personal loan", "instant loan online", "personal loan apply", "low interest personal loan"],
   alternates: {

@@ -5,7 +5,7 @@ import blacklogo from "@/assets/blacklogo.svg";
 import { CustomerLoginForm } from "@/components/auth/CustomerLoginForm";
 
 export const metadata = {
-  title: "Customer Login | Aapka Credit",
+  title: "Customer Login",
   description: "Sign in to your Aapka Credit borrower dashboard to apply or track your loan.",
 };
 

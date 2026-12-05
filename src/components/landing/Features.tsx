@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, X, Zap, Shield, Smartphone, HeartHandshake, RefreshCw, Clock } from "lucide-react";
 
 const comparisons = [

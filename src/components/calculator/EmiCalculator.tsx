@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import { MagneticButton } from "@/components/fx/MagneticButton";
+import { calculateEmiBreakdown } from "./emi";
 
 const COLORS = ["#2563EB", "#10B981"]; // Primary blue, Success green
 
@@ -16,19 +17,10 @@ export function EmiCalculator() {
     setIsMounted(true);
   }, []);
 
-  const results = useMemo(() => {
-    const p = principal;
-    const r = rate / 12 / 100;
-    const n = tenureYears * 12;
-    
-    if (p === 0 || r === 0 || n === 0) return { emi: 0, totalInterest: 0, totalPayment: p };
-
-    const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    const totalPayment = emi * n;
-    const totalInterest = totalPayment - p;
-
-    return { emi, totalInterest, totalPayment };
-  }, [principal, rate, tenureYears]);
+  const results = useMemo(
+    () => calculateEmiBreakdown(principal, rate, tenureYears),
+    [principal, rate, tenureYears]
+  );
 
   const chartData = [
     { name: "Principal Amount", value: principal },

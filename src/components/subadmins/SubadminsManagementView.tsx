@@ -32,9 +32,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   UserCheck,
   ShieldAlert,
-  ShieldCheck,
   Plus,
-  KeyRound,
   FileSearch,
   CheckCircle2,
   XCircle,
@@ -78,10 +76,9 @@ interface Subadmin {
 
 export function SubadminsManagementView({
   initialSubadmins = [],
-  meta,
 }: {
   initialSubadmins: Subadmin[];
-  meta?: any;
+  meta?: Record<string, unknown>;
 }) {
   const [subadmins, setSubadmins] = useState<Subadmin[]>(initialSubadmins);
   const [search, setSearch] = useState("");

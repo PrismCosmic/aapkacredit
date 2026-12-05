@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = "rgba(59,130,246,0.18)",
 }: {
   children: ReactNode;
   className?: string;
@@ -24,6 +23,7 @@ export function SpotlightCard({
   return (
     <div
       ref={ref}
+      onMouseMove={onMove}
       className={cn(
         "relative overflow-hidden rounded-2xl bg-card border border-border shadow-xs transition-colors duration-150 hover:border-border/80",
         className,

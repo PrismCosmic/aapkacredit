@@ -6,7 +6,7 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Personal Finance Blog – Credit & Loan Guides | Aapka Credit",
+  title: "Personal Finance Blog – Credit & Loan Guides",
   description: "Expert guides on improving your CIBIL score, personal loan eligibility, EMI calculation, home loan tax benefits, and smart debt management strategies.",
   keywords: ["finance blog", "personal loan tips", "credit score guide", "loan advice india", "improve cibil score", "emi planning"],
   alternates: {

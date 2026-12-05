@@ -26,26 +26,51 @@ import {
   Search, 
   RotateCw, 
   Sparkles, 
-  CheckCircle, 
-  AlertCircle,
-  Hash,
-  Clock
+  CheckCircle
 } from "lucide-react";
 import { waivePenalFeeAction, retryMandateAction } from "@/app/actions/admin";
 
-export function RepaymentsTable({ initialRepayments = [] }: { initialRepayments?: any[] }) {
-  const [repayments, setRepayments] = useState<any[]>(initialRepayments);
+export interface RawRepaymentRecord {
+  id: string;
+  loan_id?: string;
+  customer_name?: string;
+  amount?: number;
+  due_date?: string;
+  paid_date?: string | null;
+  status?: string;
+  method?: string;
+  utr?: string | null;
+  dpd_days?: number;
+  penal_charge?: number;
+}
+
+export interface FormattedRepaymentRow {
+  id: string;
+  loanId: string;
+  customer: string;
+  amount: number;
+  dueDate: string;
+  paidDate: string | null;
+  status: string;
+  method: string;
+  utr: string | null;
+  dpd: number;
+  penalCharge: number;
+}
+
+export function RepaymentsTable({ initialRepayments = [] }: { initialRepayments?: RawRepaymentRecord[] }) {
+  const [repayments, setRepayments] = useState<RawRepaymentRecord[]>(initialRepayments);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
 
   // Waive fee modal state
-  const [waiveRecord, setWaiveRecord] = useState<any | null>(null);
+  const [waiveRecord, setWaiveRecord] = useState<FormattedRepaymentRow | null>(null);
   const [waiverAmount, setWaiverAmount] = useState<number>(500);
   const [waiveReason, setWaiveReason] = useState<string>("Customer hardship goodwill waiver");
   const [loading, setLoading] = useState(false);
 
   const formattedData = useMemo(() => {
-    return repayments.map((r: any) => ({
+    return repayments.map((r): FormattedRepaymentRow => ({
       id: String(r.id),
       loanId: String(r.loan_id || "APP-1029"),
       customer: r.customer_name || "Borrower",

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { SectionHeading } from "@/components/landing/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Aapka Credit",
+  title: "Terms of Service",
   description: "Terms of Service and conditions for using Aapka Credit platform.",
   alternates: {
     canonical: "https://aapkacredit.com/terms",

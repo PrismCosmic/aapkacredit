@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const authorName = post.authorId ? getAuthorById(post.authorId)?.name || "Aapka Credit Finance Team" : "Aapka Credit Finance Team";
 
   return {
-    title: `${post.title} | Aapka Credit`,
+    title: post.title,
     description: post.description,
     keywords: post.keywords,
     openGraph: {

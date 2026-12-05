@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Calculator, ArrowRight, CheckCircle2, TrendingUp, Sparkles } from "lucide-react";
+import { Calculator, ArrowRight } from "lucide-react";
 
 export function EligibilityCalculator() {
   const [empType, setEmpType] = useState<"salaried" | "self-employed">("salaried");

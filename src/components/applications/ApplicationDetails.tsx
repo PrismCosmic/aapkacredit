@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -48,13 +48,11 @@ import {
   Hash,
   Camera,
   MapPin,
-  Smartphone,
   Eye,
   Printer,
   FileDown,
   Download,
   Calendar,
-  Lock,
   Stamp,
   CreditCard,
   Award,
@@ -79,12 +77,118 @@ import {
   updateLoanStatusAction,
 } from "@/app/actions/admin";
 
+export interface ApplicationInitialData {
+  id?: string;
+  user_id?: string;
+  user_name?: string;
+  user_mobile?: string;
+  requested_amount?: number;
+  approved_amount?: number;
+  tenure_months?: number;
+  interest_rate?: number;
+  purpose?: string;
+  status?: string;
+  current_step?: string;
+  created_at?: string;
+  cibil_score?: number;
+  income_score?: number;
+  employment_score?: number;
+  repayment_score?: number;
+  risk_score?: string;
+  utr_number?: string | null;
+  email?: string;
+  dob?: string;
+  gender?: string;
+  current_address?: string;
+  employment_type?: string;
+  employer_name?: string;
+  monthly_income?: number;
+  bank_name?: string;
+  bank_account_number?: string;
+  bank_ifsc?: string;
+}
+
+export interface DossierManualAudit {
+  is_audited?: boolean;
+  audited_by?: string;
+  audited_at?: string;
+  checklist?: {
+    selfie_verified: boolean;
+    aadhaar_verified: boolean;
+    pan_verified: boolean;
+    bank_verified: boolean;
+    income_verified: boolean;
+    bureau_verified: boolean;
+  };
+  underwriter_notes?: string;
+}
+
+export interface LoanDossierData {
+  user_id?: string;
+  applicant?: {
+    full_name?: string;
+    mobile_number?: string;
+    email?: string;
+    dob?: string;
+    gender?: string;
+    current_address?: string;
+    employment_type?: string;
+    employer_name?: string;
+    monthly_income?: number;
+    bank_account_holder?: string;
+    bank_name?: string;
+    bank_account_number?: string;
+    bank_ifsc?: string;
+    penny_drop_status?: string;
+  };
+  live_capture?: {
+    selfie_url?: string;
+    captured_at?: string;
+    geo_coordinates?: string;
+    device_model?: string;
+    ip_address?: string;
+    face_match_confidence?: number;
+    liveness_confidence?: number;
+  };
+  identity_documents?: {
+    aadhaar?: {
+      number_masked?: string;
+      verified_via?: string;
+      front_image_url?: string;
+      back_image_url?: string;
+    };
+    pan?: {
+      number?: string;
+      name_on_card?: string;
+      card_image_url?: string;
+      status?: string;
+    };
+    income_proof?: {
+      document_type?: string;
+      file_name?: string;
+      file_url?: string;
+      detected_salary?: number;
+      avg_monthly_balance?: number;
+    };
+  };
+  manual_audit?: DossierManualAudit;
+}
+
+export interface UnderwritingSimResult {
+  decision?: string;
+  approved_amount?: number;
+  tier?: string;
+  interest_rate?: number;
+  tenure_months?: number;
+  reason?: string;
+}
+
 export function ApplicationDetails({
   appId,
   initialData,
 }: {
   appId: string;
-  initialData?: any;
+  initialData?: ApplicationInitialData;
 }) {
   const [loan, setLoan] = useState({
     id: initialData?.id || appId,
@@ -108,8 +212,7 @@ export function ApplicationDetails({
   });
 
   // Comprehensive Dossier State
-  const [dossier, setDossier] = useState<any>(null);
-  const [dossierLoading, setDossierLoading] = useState(true);
+  const [dossier, setDossier] = useState<LoanDossierData | null>(null);
   const [dossierError, setDossierError] = useState("");
   const [showEStatementModal, setShowEStatementModal] = useState(false);
 
@@ -152,7 +255,7 @@ export function ApplicationDetails({
   const [simIncome, setSimIncome] = useState<number>(initialData?.monthly_income || 50000);
   const [simCleanRepayment, setSimCleanRepayment] = useState<boolean>(true);
   const [simLoading, setSimLoading] = useState<boolean>(false);
-  const [simResult, setSimResult] = useState<any>(null);
+  const [simResult, setSimResult] = useState<UnderwritingSimResult | null>(null);
 
   // Quick Actions state
   const [isNotifyOpen, setIsNotifyOpen] = useState(false);
@@ -182,7 +285,6 @@ export function ApplicationDetails({
 
     async function loadDossier(silent = false) {
       if (!silent) {
-        setDossierLoading(true);
         setDossierError("");
       }
       try {
@@ -205,10 +307,6 @@ export function ApplicationDetails({
       } catch {
         if (!cancelled && !silent) {
           setDossierError("Failed to connect to dossier service.");
-        }
-      } finally {
-        if (!cancelled && !silent) {
-          setDossierLoading(false);
         }
       }
     }
@@ -261,10 +359,10 @@ export function ApplicationDetails({
       });
       if (res.success) {
         toast.success("Manual underwriting audit verification certified and recorded!");
-        setDossier((prev: any) => ({
-          ...prev,
+        setDossier((prev) => ({
+          ...(prev || {}),
           manual_audit: {
-            ...prev?.manual_audit,
+            ...(prev?.manual_audit || {}),
             is_audited: true,
             audited_by: "Current Staff Underwriter",
             audited_at: new Date().toLocaleString(),
@@ -529,20 +627,21 @@ export function ApplicationDetails({
     liveness_confidence: 0,
   };
 
-  const docs = dossier?.identity_documents || {
-    aadhaar: {
+  const rawDocs = dossier?.identity_documents;
+  const docs = {
+    aadhaar: rawDocs?.aadhaar || {
       number_masked: "—",
       verified_via: "Pending",
       front_image_url: "",
       back_image_url: "",
     },
-    pan: {
+    pan: rawDocs?.pan || {
       number: "—",
       name_on_card: (applicant?.full_name || loan.user || "—").toUpperCase(),
       card_image_url: "",
       status: "PENDING",
     },
-    income_proof: {
+    income_proof: rawDocs?.income_proof || {
       document_type: "Bank E-Statement",
       file_name: "Not uploaded",
       file_url: "",
@@ -1241,7 +1340,7 @@ export function ApplicationDetails({
                           className="text-xs"
                           onClick={() =>
                             setPreviewImage({
-                              url: liveCapture.selfie_url,
+                              url: liveCapture.selfie_url || "",
                               title: `Live Captured User Selfie - ${applicant.full_name}`,
                             })
                           }

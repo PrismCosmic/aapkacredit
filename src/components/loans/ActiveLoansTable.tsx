@@ -31,15 +31,11 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { 
-  Calendar, 
-  IndianRupee, 
   Layers, 
   CreditCard, 
   Search, 
   SlidersHorizontal,
-  Send,
-  FileCheck,
-  CheckCircle2
+  Send
 } from "lucide-react";
 import { 
   recordRepaymentAction, 
@@ -47,16 +43,70 @@ import {
   disburseLoanAction 
 } from "@/app/actions/admin";
 
-export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: any[] }) {
-  const [loans, setLoans] = useState<any[]>(initialLoans);
+export interface RawRepaymentItem {
+  amount?: number;
+  due_date?: string;
+  status?: string;
+}
+
+export interface RawAdminLoanRecord {
+  id: string;
+  user_id?: string;
+  user_name?: string;
+  user_mobile?: string;
+  approved_amount?: number;
+  requested_amount?: number;
+  interest_rate?: number;
+  tenure_months?: number;
+  emi_amount?: number;
+  current_step?: string;
+  status?: string;
+  remaining_balance?: number;
+  disbursal_date?: string;
+  created_at?: string;
+  next_emi_date?: string;
+  utr_number?: string | null;
+  repayments?: RawRepaymentItem[];
+}
+
+export interface FormattedAdminLoanRow {
+  id: string;
+  user: string;
+  mobile: string;
+  amount: number;
+  rate: number;
+  tenure: number;
+  emi: number;
+  balance: number;
+  disbursalDate: string;
+  nextDueDate: string;
+  status: string;
+  upperStep: string;
+  canDisburse: boolean;
+  utr: string | null;
+  raw: RawAdminLoanRecord;
+}
+
+export interface ScheduleRow {
+  installment: number;
+  dueDate: string;
+  emi: number;
+  principal: number;
+  interest: number;
+  remaining: number;
+  status: string;
+}
+
+export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: RawAdminLoanRecord[] }) {
+  const [loans, setLoans] = useState<RawAdminLoanRecord[]>(initialLoans);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
 
   // Modals state
-  const [scheduleLoan, setScheduleLoan] = useState<any | null>(null);
-  const [paymentLoan, setPaymentLoan] = useState<any | null>(null);
-  const [restructureLoan, setRestructureLoan] = useState<any | null>(null);
-  const [disburseLoan, setDisburseLoan] = useState<any | null>(null);
+  const [scheduleLoan, setScheduleLoan] = useState<FormattedAdminLoanRow | null>(null);
+  const [paymentLoan, setPaymentLoan] = useState<FormattedAdminLoanRow | null>(null);
+  const [restructureLoan, setRestructureLoan] = useState<FormattedAdminLoanRow | null>(null);
+  const [disburseLoan, setDisburseLoan] = useState<FormattedAdminLoanRow | null>(null);
 
   // Form states
   const [loading, setLoading] = useState(false);
@@ -75,7 +125,7 @@ export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: any[] }
   };
 
   const processedLoans = useMemo(() => {
-    return loans.map((l: any) => {
+    return loans.map((l): FormattedAdminLoanRow => {
       const amount = l.approved_amount || l.requested_amount || 0;
       const rate = l.interest_rate || 14.0;
       const tenure = l.tenure_months || 12;
@@ -145,7 +195,7 @@ export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: any[] }
         setLoans((prev) =>
           prev.map((item) =>
             item.id === paymentLoan.id
-              ? { ...item, remaining_balance: Math.max(0, (item.remaining_balance || item.approved_amount) - paymentAmount) }
+              ? { ...item, remaining_balance: Math.max(0, (item.remaining_balance || item.approved_amount || 0) - paymentAmount) }
               : item
           )
         );
@@ -220,12 +270,12 @@ export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: any[] }
     }
   };
 
-  const generateSchedule = (loan: any) => {
+  const generateSchedule = (loan: FormattedAdminLoanRow | null): ScheduleRow[] => {
     if (!loan) return [];
     const realRepayments = Array.isArray(loan.raw?.repayments) ? loan.raw.repayments : [];
     if (realRepayments.length > 0) {
       let runningBalance = loan.amount;
-      return realRepayments.map((rp: any, idx: number) => {
+      return realRepayments.map((rp, idx: number) => {
         const interest = Math.round((runningBalance * loan.rate) / 12 / 100);
         const principal = Math.max(0, Math.round((rp.amount || loan.emi) - interest));
         runningBalance = Math.max(0, runningBalance - principal);
@@ -464,7 +514,7 @@ export function ActiveLoansTable({ initialLoans = [] }: { initialLoans?: any[] }
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {generateSchedule(scheduleLoan).map((row: any) => (
+                  {generateSchedule(scheduleLoan).map((row) => (
                     <TableRow key={row.installment} className="text-xs hover:bg-muted/30">
                       <TableCell className="font-mono">{row.installment}</TableCell>
                       <TableCell className="font-semibold">₹{row.emi.toLocaleString()}</TableCell>

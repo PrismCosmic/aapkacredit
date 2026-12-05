@@ -6,7 +6,7 @@ import { MagneticButton } from "@/components/fx/MagneticButton";
 import { GraduationCap, IndianRupee, Globe, Percent } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Education Loans for Study Abroad & India | Aapka Credit",
+  title: "Education Loans for Study Abroad & India",
   description: "Fund your dream education with low-interest education loans up to ₹75 Lakhs. Covers tuition, accommodation, and living expenses.",
   keywords: ["education loan", "student loan india", "study abroad loan", "low interest student loan"],
   alternates: {

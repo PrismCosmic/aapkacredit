@@ -4,8 +4,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  // ✅ Optimised title: 55 chars
-  title: "EMI Calculator – Plan Your Loan Repayment | Aapka Credit",
+  // ✅ Optimised title with layout template
+  title: "EMI Calculator – Plan Your Loan Repayment",
   description: "Free interactive EMI calculator for personal, business & home loans. Instantly see your monthly EMI, total interest, and full amortization schedule.",
   keywords: ["emi calculator", "loan emi calculator", "calculate emi online", "personal loan emi india", "loan repayment planner"],
   alternates: {

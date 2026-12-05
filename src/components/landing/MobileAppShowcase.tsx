@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Smartphone, Star, QrCode, Download, ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
+import { Smartphone, Star, CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
 export function MobileAppShowcase() {

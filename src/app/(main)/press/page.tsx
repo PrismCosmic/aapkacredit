@@ -4,7 +4,7 @@ import { PressReleasesClient, type PressReleaseItem } from "@/components/press/P
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Press & Latest Updates | Aapka Credit",
+  title: "Press & Latest Updates",
   description: "Read the latest press releases, company announcements, and news from Aapka Credit.",
   alternates: {
     canonical: "https://aapkacredit.com/press",

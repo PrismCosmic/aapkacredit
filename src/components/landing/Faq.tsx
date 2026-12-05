@@ -1,13 +1,5 @@
-"use client";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { FaqSchema } from "@/components/seo/FaqSchema";
-import { HelpCircle } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 import Link from "next/link";
 
 const faqs = [
@@ -69,22 +61,17 @@ export function Faq() {
 
         {/* Accordion List */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs">
-          <Accordion type="single" collapsible className="space-y-2">
-            {faqs.map((f, i) => (
-              <AccordionItem
-                key={f.q}
-                value={`item-${i}`}
-                className="border-b border-slate-100 last:border-b-0 py-2"
-              >
-                <AccordionTrigger className="text-left text-base font-semibold text-slate-900 hover:text-blue-600 transition hover:no-underline py-4">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm text-slate-600 leading-relaxed pb-4">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
+          <div className="space-y-2 divide-y divide-slate-100">
+            {faqs.map((f) => (
+              <details key={f.q} className="group py-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-semibold text-slate-900 transition hover:text-blue-600 [&::-webkit-details-marker]:hidden">
+                  <span>{f.q}</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="pb-4 text-sm text-slate-600 leading-relaxed">{f.a}</div>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
 
         {/* Support Help Strip */}

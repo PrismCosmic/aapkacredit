@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { UserCheck, FileCheck2, CheckCircle, Banknote, ArrowRight } from "lucide-react";
 

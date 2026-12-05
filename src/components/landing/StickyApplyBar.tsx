@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Zap, ArrowRight, ShieldCheck } from "lucide-react";
+import { Zap, ArrowRight } from "lucide-react";
 
 export function StickyApplyBar() {
   const [visible, setVisible] = useState(false);

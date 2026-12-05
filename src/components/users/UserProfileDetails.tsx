@@ -17,8 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import {
   CheckCircle2,
-  AlertTriangle,
-  FileText,
   Smartphone,
   Ban,
   ArrowLeft,
@@ -27,7 +25,6 @@ import {
   Edit,
   ShieldCheck,
   Building,
-  UserCheck
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -38,7 +35,43 @@ import {
   sendUserNotificationAction 
 } from "@/app/actions/admin";
 
-export function UserProfileDetails({ userId, initialData }: { userId: string; initialData?: any }) {
+export interface UserLoanHistoryItem {
+  id: string;
+  approved_amount?: number;
+  requested_amount?: number;
+  created_at?: string;
+  tenure_months?: number;
+  current_step?: string;
+  status?: string;
+}
+
+export interface UserProfileInitialData {
+  id?: string;
+  full_name?: string;
+  mobile_number?: string;
+  email?: string;
+  pan_number?: string;
+  created_at?: string;
+  credit_score?: number;
+  current_address?: string;
+  employment_type?: string;
+  occupation?: string;
+  monthly_income?: number;
+  bank_account_number?: string;
+  bank_name?: string;
+  ifsc_code?: string;
+  device_info?: string;
+  is_active?: boolean;
+  loans?: UserLoanHistoryItem[];
+}
+
+export function UserProfileDetails({
+  userId,
+  initialData,
+}: {
+  userId: string;
+  initialData?: UserProfileInitialData;
+}) {
   const [user, setUser] = useState({
     id: initialData?.id || userId,
     name: initialData?.full_name || "Borrower",
@@ -63,7 +96,7 @@ export function UserProfileDetails({ userId, initialData }: { userId: string; in
     deviceInfo: initialData?.device_info || "No registered device metadata",
     isActive: initialData?.is_active ?? true,
   });
-  const loansHistory: any[] = Array.isArray(initialData?.loans) ? initialData.loans : [];
+  const loansHistory: UserLoanHistoryItem[] = Array.isArray(initialData?.loans) ? initialData.loans : [];
 
   // Modal dialog states
   const [showEdit, setShowEdit] = useState(false);
@@ -339,7 +372,7 @@ export function UserProfileDetails({ userId, initialData }: { userId: string; in
                 </p>
               ) : (
                 <div className="space-y-3">
-                  {loansHistory.map((loanItem: any) => (
+                  {loansHistory.map((loanItem) => (
                     <div
                       key={loanItem.id}
                       className="flex items-center justify-between p-3 rounded-lg border border-border bg-background/40"

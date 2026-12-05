@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 
 export function GsapParallax({
@@ -17,7 +15,7 @@ export function GsapParallax({
 }: {
   children: React.ReactNode;
   className?: string;
-  speed?: number; 
+  speed?: number;
   direction?: "y" | "x" | "none";
   start?: string;
   end?: string;
@@ -28,43 +26,60 @@ export function GsapParallax({
   const targetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const target = targetRef.current;
     const trigger = triggerRef.current;
-
     if (!target || !trigger) return;
 
-    // Calculate movement based on speed
-    const yValue = direction === "y" ? 100 * speed : 0;
-    const xValue = direction === "x" ? 100 * speed : 0;
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        target,
-        {
-          y: direction === "y" ? -yValue : 0,
-          x: direction === "x" ? -xValue : 0,
-          scale: 1,
-          opacity: 1,
-        },
-        {
-          y: direction === "y" ? yValue : 0,
-          x: direction === "x" ? xValue : 0,
-          scale: scaleDepth,
-          opacity: opacityFade ? 0 : 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: trigger,
-            start: start,
-            end: end,
-            scrub: true,
+    (async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const yValue = direction === "y" ? 100 * speed : 0;
+      const xValue = direction === "x" ? 100 * speed : 0;
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          target,
+          {
+            y: direction === "y" ? -yValue : 0,
+            x: direction === "x" ? -xValue : 0,
+            scale: 1,
+            opacity: 1,
           },
-        }
-      );
-    });
+          {
+            y: direction === "y" ? yValue : 0,
+            x: direction === "x" ? xValue : 0,
+            scale: scaleDepth,
+            opacity: opacityFade ? 0 : 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger,
+              start,
+              end,
+              scrub: true,
+            },
+          }
+        );
+      });
 
-    return () => ctx.revert(); // Cleanup on unmount
+      revertCtx = () => ctx.revert();
+    })();
+
+    return () => {
+      cancelled = true;
+      revertCtx?.();
+    };
   }, [speed, direction, start, end, scaleDepth, opacityFade]);
 
   return (

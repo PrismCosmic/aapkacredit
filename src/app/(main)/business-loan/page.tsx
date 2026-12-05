@@ -6,7 +6,7 @@ import { MagneticButton } from "@/components/fx/MagneticButton";
 import { Briefcase, IndianRupee, TrendingUp, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Unsecured Business Loans up to ₹2Cr | Aapka Credit",
+  title: "Unsecured Business Loans up to ₹2Cr",
   description: "Fuel your business growth with collateral-free business loans up to ₹2 Crores. Fast processing, minimal documentation, and flexible terms.",
   keywords: ["business loan", "sme loan", "msme loan india", "unsecured business loan", "business financing"],
   alternates: {

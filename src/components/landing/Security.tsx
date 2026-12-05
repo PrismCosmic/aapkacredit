@@ -1,6 +1,4 @@
-"use client";
-
-import { ShieldCheck, KeyRound, Server, FileLock, Building2, CheckCircle2, Lock, Cpu, Globe, Check } from "lucide-react";
+import { ShieldCheck, KeyRound, Server, FileLock, Building2, Lock } from "lucide-react";
 
 const securityFeatures = [
   {

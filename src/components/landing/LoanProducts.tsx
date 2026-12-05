@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { User, Briefcase, GraduationCap, Bike, ArrowRight, Check, Zap, Percent } from "lucide-react";
+import { User, Briefcase, GraduationCap, Bike, ArrowRight, Check } from "lucide-react";
 
 const products = [
   {

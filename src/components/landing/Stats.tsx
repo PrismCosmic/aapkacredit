@@ -1,5 +1,3 @@
-"use client";
-
 import { CountUp } from "@/components/fx/CountUp";
 import { Users, IndianRupee, Zap, ThumbsUp } from "lucide-react";
 

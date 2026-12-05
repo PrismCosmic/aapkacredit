@@ -39,8 +39,6 @@ import {
   KeyRound,
   Bell,
   Search,
-  CheckCircle,
-  UserCheck,
   Download,
 } from "lucide-react";
 import Link from "next/link";
@@ -52,16 +50,41 @@ import {
   sendUserNotificationAction 
 } from "@/app/actions/admin";
 
-export function UsersTable({ initialUsers = [] }: { initialUsers?: any[] }) {
-  const [users, setUsers] = useState<any[]>(initialUsers);
+export interface RawAdminUserRecord {
+  id: string;
+  full_name?: string;
+  mobile_number?: string;
+  email?: string;
+  pan_number?: string;
+  created_at?: string;
+  credit_score?: number;
+  is_active?: boolean;
+}
+
+export interface FormattedAdminUserRow {
+  id: string;
+  displayId: string;
+  name: string;
+  mobile: string;
+  email: string;
+  pan: string;
+  regDate: string;
+  kycStatus: string;
+  creditScore: number;
+  isActive: boolean;
+  raw: RawAdminUserRecord;
+}
+
+export function UsersTable({ initialUsers = [] }: { initialUsers?: RawAdminUserRecord[] }) {
+  const [users, setUsers] = useState<RawAdminUserRecord[]>(initialUsers);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
 
   // Dialog states
-  const [editUser, setEditUser] = useState<any | null>(null);
-  const [statusUser, setStatusUser] = useState<any | null>(null);
-  const [pinUser, setPinUser] = useState<any | null>(null);
-  const [notifyUser, setNotifyUser] = useState<any | null>(null);
+  const [editUser, setEditUser] = useState<FormattedAdminUserRow | null>(null);
+  const [statusUser, setStatusUser] = useState<FormattedAdminUserRow | null>(null);
+  const [pinUser, setPinUser] = useState<FormattedAdminUserRow | null>(null);
+  const [notifyUser, setNotifyUser] = useState<FormattedAdminUserRow | null>(null);
 
   // Form states
   const [loading, setLoading] = useState(false);
@@ -77,7 +100,7 @@ export function UsersTable({ initialUsers = [] }: { initialUsers?: any[] }) {
   const [notifChannel, setNotifChannel] = useState("push");
 
   const usersData = useMemo(() => {
-    return users.map((u: any) => ({
+    return users.map((u): FormattedAdminUserRow => ({
       id: String(u.id),
       displayId: `USR-${String(u.id).slice(-5).toUpperCase()}`,
       name: u.full_name || "Applicant",
@@ -113,7 +136,7 @@ export function UsersTable({ initialUsers = [] }: { initialUsers?: any[] }) {
   }, [usersData, search, statusFilter]);
 
   // Open Edit Modal
-  const openEdit = (user: any) => {
+  const openEdit = (user: FormattedAdminUserRow) => {
     setEditUser(user);
     setEditName(user.name);
     setEditEmail(user.email);

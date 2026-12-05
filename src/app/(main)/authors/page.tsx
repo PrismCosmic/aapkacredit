@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { authors } from "@/lib/authors";
-import { blogPosts } from "@/lib/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import Link from "next/link";
@@ -84,7 +83,6 @@ export default function AuthorsPage() {
         {/* Author cards */}
         <div className="space-y-8">
           {authors.map((author) => {
-            const authorPosts = blogPosts.filter(() => true); // All posts by team
             return (
               <div
                 key={author.id}

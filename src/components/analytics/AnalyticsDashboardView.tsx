@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { 
   AreaChart, 
   Area, 
@@ -30,7 +29,14 @@ import {
 
 const COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899"];
 
-export function AnalyticsDashboardView({ initialData }: { initialData?: any }) {
+export interface AnalyticsDashboardData {
+  monthly_trends: Array<{ month: string; disbursements: number; collections: number; applications: number }>;
+  portfolio_mix: Array<{ name: string; value: number }>;
+  delinquency_buckets: Array<{ bucket: string; amount: number; count: number }>;
+  kpis: { aum: string; avg_ticket: string; portfolio_yield: string; gnpa: string };
+}
+
+export function AnalyticsDashboardView({ initialData }: { initialData?: AnalyticsDashboardData }) {
   const data = initialData || {
     monthly_trends: [
       { month: "May", disbursements: 1850000, collections: 1420000, applications: 64 },
@@ -151,7 +157,7 @@ export function AnalyticsDashboardView({ initialData }: { initialData?: any }) {
                   />
                   <Tooltip
                     contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", borderRadius: "8px" }}
-                    formatter={(v: any) => [`₹${Number(v).toLocaleString()}`, ""]}
+                    formatter={(v) => [`₹${Number(v ?? 0).toLocaleString()}`, ""]}
                   />
                   <Area
                     type="monotone"
@@ -198,13 +204,13 @@ export function AnalyticsDashboardView({ initialData }: { initialData?: any }) {
                     paddingAngle={4}
                     dataKey="value"
                   >
-                    {data.portfolio_mix.map((_: any, index: number) => (
+                    {data.portfolio_mix.map((_, index: number) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
                   <Tooltip
                     contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", borderRadius: "8px" }}
-                    formatter={(v: any) => [`${v}% of Book`, ""]}
+                    formatter={(v) => [`${v ?? 0}% of Book`, ""]}
                   />
                   <Legend
                     verticalAlign="bottom"
@@ -242,10 +248,10 @@ export function AnalyticsDashboardView({ initialData }: { initialData?: any }) {
                   />
                   <Tooltip
                     contentStyle={{ backgroundColor: "#0f172a", borderColor: "#1e293b", borderRadius: "8px" }}
-                    formatter={(v: any) => [`₹${(Number(v) * 1000).toLocaleString()}`, "Amount at Risk"]}
+                    formatter={(v) => [`₹${(Number(v ?? 0) * 1000).toLocaleString()}`, "Amount at Risk"]}
                   />
                   <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
-                    {data.delinquency_buckets?.map((entry: any, index: number) => (
+                    {data.delinquency_buckets?.map((entry, index: number) => (
                       <Cell
                         key={`cell-${index}`}
                         fill={

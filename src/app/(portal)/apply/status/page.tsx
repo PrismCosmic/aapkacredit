@@ -15,7 +15,6 @@ import {
   Download,
   Zap,
   Sparkles,
-  FileText,
   CreditCard,
   Check,
   Layers,
@@ -64,12 +63,26 @@ function stepRank(step: string) {
   return idx === -1 ? 0 : idx;
 }
 
+interface LoanOfferData {
+  approved_amount?: number;
+  tenure_months?: number;
+  interest_rate?: number;
+}
+
+interface PortalUserProfile {
+  full_name?: string;
+  email?: string;
+  mobile_number?: string;
+  bank_name?: string;
+  bank_account?: string;
+}
+
 export default function ApplicationStatusPage() {
   const [loading, setLoading] = useState(true);
   const [actionBusy, setActionBusy] = useState(false);
   const [loan, setLoan] = useState<LoanStatusData | null>(null);
-  const [offer, setOffer] = useState<any>(null);
-  const [user, setUser] = useState<any>(null);
+  const [offer, setOffer] = useState<LoanOfferData | null>(null);
+  const [user, setUser] = useState<PortalUserProfile | null>(null);
   const [error, setError] = useState("");
   const [kfsConsent, setKfsConsent] = useState(true);
   const [esignOtp, setEsignOtp] = useState("123456");
@@ -89,7 +102,7 @@ export default function ApplicationStatusPage() {
       if (meRes.ok && meJson?.data) setUser(meJson.data);
 
       const loansJson = await loansRes.json().catch(() => ({}));
-      const list: any[] = loansJson?.data?.loans || loansJson?.data || [];
+      const list: LoanStatusData[] = loansJson?.data?.loans || loansJson?.data || [];
 
       if (!targetId && list.length > 0) {
         targetId = list[0].id;

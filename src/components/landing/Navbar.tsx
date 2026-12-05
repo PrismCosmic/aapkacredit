@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, ShieldCheck, PhoneCall } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Menu, X, ArrowRight, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import blacklogo from "@/assets/blacklogo.svg";
 import { cn } from "@/lib/utils";
-import { LoginModal } from "@/components/auth/LoginModal";
+
+const LoginModal = dynamic(
+  () => import("@/components/auth/LoginModal").then((m) => m.LoginModal),
+  { ssr: false }
+);
 
 const navLinks = [
   { label: "Personal Loan", href: "/personal-loan" },
@@ -24,10 +29,16 @@ export function Navbar() {
   const [redirectTo, setRedirectTo] = useState("/user/dashboard");
 
   useEffect(() => {
+    let rafId = 0;
     const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
+    if (window.scrollY !== 0) {
+      rafId = requestAnimationFrame(onScroll);
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -157,11 +168,13 @@ export function Navbar() {
         )}
       </nav>
 
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onOpenChange={setIsLoginModalOpen}
-        redirectTo={redirectTo}
-      />
+      {isLoginModalOpen ? (
+        <LoginModal
+          isOpen={isLoginModalOpen}
+          onOpenChange={setIsLoginModalOpen}
+          redirectTo={redirectTo}
+        />
+      ) : null}
     </header>
   );
 }

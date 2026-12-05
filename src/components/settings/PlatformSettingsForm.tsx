@@ -19,9 +19,7 @@ import {
   RefreshCw, 
   AlertTriangle,
   Lock,
-  Percent,
   IndianRupee,
-  Calendar,
   Sparkles,
   TrendingUp,
   Target,
@@ -32,7 +30,49 @@ import {
   XCircle,
 } from "lucide-react";
 
-export function PlatformSettingsForm({ initialSettings }: { initialSettings: any }) {
+export interface PlatformSettingsInput {
+  min_loan_amount?: number;
+  max_loan_amount?: number;
+  base_interest_rate?: number;
+  max_tenure_months?: number;
+  processing_fee_percentage?: number;
+  min_cibil_score?: number;
+  auto_approval_threshold?: number;
+  max_debt_to_income_ratio?: number;
+  freeze_disbursements?: boolean;
+  maintenance_mode?: boolean;
+  auto_bureau_pull?: boolean;
+  enach_autopay_enabled?: boolean;
+  instant_payout_enabled?: boolean;
+  display_max_amount?: number;
+  display_min_amount?: number;
+  marketing_headline?: string;
+  marketing_tagline?: string;
+  credit_check_fee?: number;
+  credit_check_discounted_fee?: number;
+  require_fee_for_score_check?: boolean;
+  require_clean_past_repayment?: boolean;
+  min_approvable_cibil?: number;
+  internal_max_first_loan?: number;
+  tier_1_cibil_min?: number;
+  tier_1_max_loan?: number;
+  tier_1_interest_rate?: number;
+  tier_2_cibil_min?: number;
+  tier_2_max_loan?: number;
+  tier_2_interest_rate?: number;
+  tier_3_cibil_min?: number;
+  tier_3_max_loan?: number;
+  tier_3_interest_rate?: number;
+  tier_4_cibil_min?: number;
+  tier_4_max_loan?: number;
+  tier_4_interest_rate?: number;
+  repayments_for_upgrade?: number;
+  upgrade_amount_step?: number;
+  first_time_loan_explanation?: string;
+  [key: string]: unknown;
+}
+
+export function PlatformSettingsForm({ initialSettings }: { initialSettings?: PlatformSettingsInput | null }) {
   const [loading, setLoading] = useState(false);
   const [simLoading, setSimLoading] = useState(false);
   const [serverSimResult, setServerSimResult] = useState<{
@@ -43,7 +83,7 @@ export function PlatformSettingsForm({ initialSettings }: { initialSettings: any
     reason: string;
   } | null>(null);
 
-  const buildSettings = (src: any) => ({
+  const buildSettings = (src?: PlatformSettingsInput | null) => ({
     min_loan_amount: src?.min_loan_amount ?? 5000,
     max_loan_amount: src?.max_loan_amount ?? 500000,
     base_interest_rate: src?.base_interest_rate ?? 12.5,
@@ -195,7 +235,7 @@ export function PlatformSettingsForm({ initialSettings }: { initialSettings: any
     }
   };
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = (field: string, value: string | number | boolean) => {
     setSettings((prev) => ({ ...prev, [field]: value }));
   };
 

@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       );
     }
 
-    console.info("[Public App Link Request]", {
+    console.warn("[Public App Link Request]", {
       mobileSuffix: parsed.data.mobile.slice(-4),
       requestedAt: new Date().toISOString(),
     });

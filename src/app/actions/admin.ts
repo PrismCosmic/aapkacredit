@@ -3,15 +3,19 @@
 import { fetchApi } from "@/lib/apiClient";
 import { revalidatePath } from "next/cache";
 
+function errMsg(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback;
+}
+
 // ── Platform Settings Actions ──────────────────────────────────────────────
 export async function getPlatformSettingsAction() {
   try {
     const data = await fetchApi("/admin/settings");
     return { success: true, data };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err.message || "Failed to load platform settings",
+      error: errMsg(err, "Failed to load platform settings"),
       data: {
         min_loan_amount: 5000,
         max_loan_amount: 500000,
@@ -58,7 +62,7 @@ export async function getPlatformSettingsAction() {
   }
 }
 
-export async function savePlatformSettingsAction(payload: any) {
+export async function savePlatformSettingsAction(payload: Record<string, unknown>) {
   try {
     const data = await fetchApi("/admin/settings", {
       method: "POST",
@@ -67,8 +71,8 @@ export async function savePlatformSettingsAction(payload: any) {
     revalidatePath("/admin/settings");
     revalidatePath("/admin");
     return { success: true, message: "Platform settings updated successfully", data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update platform settings" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update platform settings") };
   }
 }
 
@@ -89,8 +93,8 @@ export async function approveLoanAction(loanId: string, payload: {
     revalidatePath("/admin/loans");
     revalidatePath("/admin");
     return { success: true, message: res.message || "Loan approved successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to approve loan" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to approve loan") };
   }
 }
 
@@ -108,8 +112,8 @@ export async function rejectLoanAction(loanId: string, payload: {
     revalidatePath("/admin/loans");
     revalidatePath("/admin");
     return { success: true, message: res.message || "Loan application rejected", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to reject loan" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to reject loan") };
   }
 }
 
@@ -128,8 +132,8 @@ export async function disburseLoanAction(loanId: string, payload: {
     revalidatePath("/admin/loans");
     revalidatePath("/admin");
     return { success: true, message: res.message || "Disbursement initiated successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to disburse loan" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to disburse loan") };
   }
 }
 
@@ -147,8 +151,8 @@ export async function adjustLoanTermsAction(loanId: string, payload: {
     revalidatePath("/admin/loans");
     revalidatePath(`/admin/applications/${loanId}`);
     return { success: true, message: res.message || "Loan terms updated successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to adjust loan terms" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to adjust loan terms") };
   }
 }
 
@@ -166,13 +170,13 @@ export async function updateLoanStatusAction(loanId: string, payload: {
     revalidatePath("/admin/loans");
     revalidatePath("/admin");
     return { success: true, message: "Loan status updated successfully", data: res };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update loan status" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update loan status") };
   }
 }
 
 // ── User Management Actions ────────────────────────────────────────────────
-export async function updateUserAction(userId: string, payload: any) {
+export async function updateUserAction(userId: string, payload: Record<string, unknown>) {
   try {
     const res = await fetchApi(`/admin/users/${userId}`, {
       method: "PUT",
@@ -181,8 +185,8 @@ export async function updateUserAction(userId: string, payload: any) {
     revalidatePath("/admin/users");
     revalidatePath(`/admin/users/${userId}`);
     return { success: true, message: res.message || "User profile updated successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update user profile" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update user profile") };
   }
 }
 
@@ -195,8 +199,8 @@ export async function updateUserStatusAction(userId: string, payload: { is_activ
     revalidatePath("/admin/users");
     revalidatePath(`/admin/users/${userId}`);
     return { success: true, message: res.message || "User status updated", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update user status" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update user status") };
   }
 }
 
@@ -207,8 +211,8 @@ export async function resetUserPinAction(userId: string, payload: { new_pin: str
       body: JSON.stringify(payload),
     });
     return { success: true, message: res.message || "User PIN reset successfully" };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to reset PIN" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to reset PIN") };
   }
 }
 
@@ -223,8 +227,8 @@ export async function sendUserNotificationAction(userId: string, payload: {
       body: JSON.stringify(payload),
     });
     return { success: true, message: res.message || "Notification queued for dispatch" };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to dispatch notification" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to dispatch notification") };
   }
 }
 
@@ -245,8 +249,8 @@ export async function recordRepaymentAction(payload: {
     revalidatePath("/admin/loans");
     revalidatePath("/admin");
     return { success: true, message: res.message || "Repayment recorded successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to record repayment" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to record repayment") };
   }
 }
 
@@ -261,8 +265,8 @@ export async function waivePenalFeeAction(repaymentId: string, payload: {
     });
     revalidatePath("/admin/repayments");
     return { success: true, message: res.message || "Late fee waived successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to waive fee" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to waive fee") };
   }
 }
 
@@ -273,8 +277,8 @@ export async function retryMandateAction(repaymentId: string) {
     });
     revalidatePath("/admin/repayments");
     return { success: true, message: res.message || "eNACH mandate debit re-triggered successfully" };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to retry mandate" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to retry mandate") };
   }
 }
 
@@ -283,8 +287,8 @@ export async function getAnalyticsAction() {
   try {
     const data = await fetchApi("/admin/analytics");
     return { success: true, data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to load analytics data" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to load analytics data") };
   }
 }
 
@@ -293,10 +297,10 @@ export async function getCreditAssessmentsAction() {
   try {
     const res = await fetchApi("/admin/credit-assessments");
     return { success: true, data: res.data || res, meta: res.meta };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err?.message || "Failed to fetch credit assessments",
+      error: errMsg(err, "Failed to fetch credit assessments"),
       data: [],
     };
   }
@@ -315,8 +319,8 @@ export async function overrideCreditAssessmentAction(assessmentId: string, paylo
     revalidatePath("/admin/credit-checks");
     revalidatePath("/admin/applications");
     return { success: true, message: res.message || "Credit assessment overridden successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to override assessment" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to override assessment") };
   }
 }
 
@@ -331,10 +335,10 @@ export async function simulateUnderwritingAction(payload: {
       body: JSON.stringify(payload),
     });
     return { success: true, data: res.evaluation || res.data };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err?.message || "Failed to run underwriting simulation",
+      error: errMsg(err, "Failed to run underwriting simulation"),
     };
   }
 }
@@ -344,10 +348,10 @@ export async function getSupportTicketsAction() {
   try {
     const res = await fetchApi("/admin/support/tickets");
     return { success: true, data: res.data || res, meta: res.meta };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err?.message || "Failed to fetch support tickets",
+      error: errMsg(err, "Failed to fetch support tickets"),
       data: [],
     };
   }
@@ -364,8 +368,8 @@ export async function replySupportTicketAction(ticketId: string, payload: {
     });
     revalidatePath("/admin/support");
     return { success: true, message: "Response sent to customer", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to send response" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to send response") };
   }
 }
 
@@ -380,8 +384,8 @@ export async function updateTicketStatusAction(ticketId: string, payload: {
     });
     revalidatePath("/admin/support");
     return { success: true, message: `Ticket status updated to ${payload.status}`, data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update ticket status" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update ticket status") };
   }
 }
 
@@ -390,10 +394,10 @@ export async function getAuditLogsAction() {
   try {
     const res = await fetchApi("/admin/audit-logs");
     return { success: true, data: res.data || res, meta: res.meta };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err?.message || "Failed to fetch audit logs",
+      error: errMsg(err, "Failed to fetch audit logs"),
       data: [],
     };
   }
@@ -404,10 +408,10 @@ export async function getDisbursementsAction() {
   try {
     const res = await fetchApi("/admin/disbursements");
     return { success: true, data: res.data || res, meta: res.meta };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       success: false,
-      error: err?.message || "Failed to fetch disbursements",
+      error: errMsg(err, "Failed to fetch disbursements"),
       data: [],
     };
   }
@@ -425,8 +429,8 @@ export async function retryDisbursementAction(disbursementId: string, payload?: 
     revalidatePath("/admin/disbursements");
     revalidatePath("/admin/loans");
     return { success: true, message: res.message || "Disbursement re-triggered successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to retry disbursement" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to retry disbursement") };
   }
 }
 
@@ -435,8 +439,8 @@ export async function getSubadminsAction() {
   try {
     const res = await fetchApi("/admin/subadmins");
     return { success: true, data: res.data || [], meta: res.meta };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to fetch subadmins", data: [] };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to fetch subadmins"), data: [] };
   }
 }
 
@@ -465,8 +469,8 @@ export async function createSubadminAction(payload: {
     revalidatePath("/admin/subadmins");
     revalidatePath("/admin/audit-logs");
     return { success: true, message: res.message || "Subadmin created successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to create subadmin" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to create subadmin") };
   }
 }
 
@@ -484,8 +488,8 @@ export async function updateSubadminPermissionsAction(subadminId: string, payloa
     revalidatePath("/admin/subadmins");
     revalidatePath("/admin/audit-logs");
     return { success: true, message: res.message || "Permissions updated successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to update subadmin permissions" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to update subadmin permissions") };
   }
 }
 
@@ -497,8 +501,8 @@ export async function deactivateSubadminAction(subadminId: string) {
     revalidatePath("/admin/subadmins");
     revalidatePath("/admin/audit-logs");
     return { success: true, message: res.message || "Subadmin deactivated successfully" };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to deactivate subadmin" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to deactivate subadmin") };
   }
 }
 
@@ -507,8 +511,8 @@ export async function getLoanDossierAction(loanId: string) {
   try {
     const res = await fetchApi(`/admin/loans/${loanId}/dossier`);
     return { success: true, data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to fetch loan dossier" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to fetch loan dossier") };
   }
 }
 
@@ -531,8 +535,8 @@ export async function submitLoanAuditAction(loanId: string, payload: {
     revalidatePath("/admin/applications");
     revalidatePath("/admin/audit-logs");
     return { success: true, message: res.message || "Manual audit verification logged successfully", data: res.data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to save audit verification" };
+  } catch (err: unknown) {
+    return { success: false, error: errMsg(err, "Failed to save audit verification") };
   }
 }
 

@@ -1,5 +1,6 @@
 "use client";
-export function Aurora({ className = "" }: { className?: string }) {
+export function Aurora({ className }: { className?: string }) {
+  void className;
   return null;
 }
 

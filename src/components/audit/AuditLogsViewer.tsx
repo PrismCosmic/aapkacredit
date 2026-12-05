@@ -7,22 +7,33 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
-  ShieldAlert,
   Search,
   Download,
-  Terminal,
   Activity,
-  FileCheck,
   Lock,
-  Filter,
-  CheckCircle2,
-  AlertTriangle,
-  History
 } from "lucide-react";
 import { toast } from "sonner";
 
-export function AuditLogsViewer({ initialLogs, meta }: { initialLogs: any[]; meta?: any }) {
-  const [logs, setLogs] = useState(initialLogs || []);
+export interface AuditLogEntry {
+  id: string;
+  timestamp: string;
+  actor: string;
+  action: string;
+  module: string;
+  entity_id: string;
+  severity: string;
+  ip_address: string;
+  details: string;
+  device_info?: string;
+}
+
+export function AuditLogsViewer({
+  initialLogs,
+}: {
+  initialLogs: AuditLogEntry[];
+  meta?: Record<string, unknown>;
+}) {
+  const [logs] = useState<AuditLogEntry[]>(initialLogs || []);
   const [searchTerm, setSearchTerm] = useState("");
   const [moduleFilter, setModuleFilter] = useState("all");
   const [severityFilter, setSeverityFilter] = useState("all");

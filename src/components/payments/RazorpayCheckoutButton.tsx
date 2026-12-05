@@ -17,8 +17,8 @@ interface RazorpayCheckoutButtonProps {
     email?: string;
     contact?: string;
   };
-  onSuccess?: (data: any) => void;
-  onFailure?: (error: any) => void;
+  onSuccess?: (data: { payment_id?: string; order_id?: string; [key: string]: unknown }) => void;
+  onFailure?: (error: unknown) => void;
 }
 
 export function RazorpayCheckoutButton({

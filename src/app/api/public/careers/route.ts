@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
     const applicationId = `CAR-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 
-    console.info("[Public Careers Application]", {
+    console.warn("[Public Careers Application]", {
       applicationId,
       role: parsed.data.role,
       email: parsed.data.email,

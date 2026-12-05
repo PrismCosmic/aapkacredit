@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Home, Calculator, BookOpen, Search, CreditCard, Briefcase, GraduationCap, Info } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Aapka Credit",
+  title: "Page Not Found",
   description: "The page you are looking for doesn't exist. Explore our instant personal loans, business loans, education loans, and EMI calculator.",
   robots: { index: false, follow: false },
 };

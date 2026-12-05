@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Aapka Credit",
+  title: "Privacy Policy",
   description: "Privacy Policy for Aapka Credit. Learn how we collect, use, and protect your personal information.",
   alternates: {
     canonical: "https://aapkacredit.com/privacy-policy",

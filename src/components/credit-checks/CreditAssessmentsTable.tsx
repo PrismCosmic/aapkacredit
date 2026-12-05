@@ -18,30 +18,55 @@ import {
 import {
   ShieldCheck,
   Search,
-  Filter,
   CheckCircle2,
   XCircle,
   AlertTriangle,
   IndianRupee,
   Coins,
-  TrendingUp,
   SlidersHorizontal,
   ExternalLink,
   Edit3,
-  UserCheck
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { overrideCreditAssessmentAction } from "@/app/actions/admin";
 
-export function CreditAssessmentsTable({ initialData, meta }: { initialData: any[]; meta?: any }) {
-  const [assessments, setAssessments] = useState(initialData || []);
+export interface CreditAssessmentRecord {
+  id: string;
+  user_id?: string;
+  loan_id?: string;
+  user_name: string;
+  mobile: string;
+  pan_number: string;
+  cibil_score: number;
+  decision: string;
+  matched_tier: string;
+  sanction_cap: number;
+  fee_amount?: number;
+  fee_paid?: boolean;
+  created_at?: string;
+  override_reason?: string;
+  past_history_clean?: boolean;
+  gateway_payment_id?: string;
+  bureau_name?: string;
+  past_write_offs?: number;
+  active_credit_lines?: number;
+}
+
+export function CreditAssessmentsTable({
+  initialData,
+  meta,
+}: {
+  initialData: CreditAssessmentRecord[];
+  meta?: { total_checks?: number; total_fee_revenue?: number; approval_count?: number; auto_rejected_count?: number; fee_rate?: number };
+}) {
+  const [assessments, setAssessments] = useState<CreditAssessmentRecord[]>(initialData || []);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterDecision, setFilterDecision] = useState("all");
   const [filterTier, setFilterTier] = useState("all");
 
   // Override dialog state
-  const [selectedRecord, setSelectedRecord] = useState<any>(null);
+  const [selectedRecord, setSelectedRecord] = useState<CreditAssessmentRecord | null>(null);
   const [overrideScore, setOverrideScore] = useState<number>(750);
   const [overrideCap, setOverrideCap] = useState<number>(12000);
   const [overrideReason, setOverrideReason] = useState<string>("Manual underwriting review: verified bank salary proof");
@@ -63,7 +88,7 @@ export function CreditAssessmentsTable({ initialData, meta }: { initialData: any
     return matchesSearch && matchesDecision && matchesTier;
   });
 
-  const handleOpenOverride = (record: any) => {
+  const handleOpenOverride = (record: CreditAssessmentRecord) => {
     setSelectedRecord(record);
     setOverrideScore(record.cibil_score);
     setOverrideCap(record.sanction_cap > 0 ? record.sanction_cap : 10000);
@@ -242,7 +267,7 @@ export function CreditAssessmentsTable({ initialData, meta }: { initialData: any
                       <td className="px-4 py-3 font-medium">
                         <div>{item.id}</div>
                         <div className="text-[10px] text-muted-foreground">
-                          {new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                          {item.created_at ? new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Recent"}
                         </div>
                       </td>
 

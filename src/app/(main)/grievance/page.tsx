@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/landing/SectionHeading";
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
-  title: "Grievance Redressal | Aapka Credit",
+  title: "Grievance Redressal",
   description: "Aapka Credit's Grievance Redressal Mechanism to ensure customer complaints are resolved efficiently.",
   alternates: {
     canonical: "https://aapkacredit.com/grievance",

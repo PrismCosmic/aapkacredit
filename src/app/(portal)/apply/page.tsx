@@ -12,21 +12,12 @@ import {
   IndianRupee,
   Loader2,
   Sparkles,
-  Upload,
   Check,
-  Zap,
-  Building2,
   Briefcase,
   FileCheck,
   User,
   CreditCard,
-  Smartphone,
-  Eye,
-  Trash2,
   AlertCircle,
-  Clock,
-  Calendar,
-  Lock,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AapkaLoader } from "@/components/ui/AapkaLoader";

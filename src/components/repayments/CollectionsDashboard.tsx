@@ -14,13 +14,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RepaymentsTable } from "@/components/repayments/RepaymentsTable";
-import { IndianRupee, AlertCircle, Clock, Plus, CheckCircle2, TrendingUp } from "lucide-react";
+import { RepaymentsTable, type RawRepaymentRecord } from "@/components/repayments/RepaymentsTable";
+import { AlertCircle, Clock, Plus, CheckCircle2, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 import { recordRepaymentAction } from "@/app/actions/admin";
 
-export function CollectionsDashboard({ initialRepayments = [] }: { initialRepayments?: any[] }) {
-  const [repayments, setRepayments] = useState<any[]>(initialRepayments);
+export function CollectionsDashboard({ initialRepayments = [] }: { initialRepayments?: RawRepaymentRecord[] }) {
+  const [repayments, setRepayments] = useState<RawRepaymentRecord[]>(initialRepayments);
   const [showAddModal, setShowAddModal] = useState(false);
   const [loading, setLoading] = useState(false);
 

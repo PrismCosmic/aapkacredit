@@ -13,12 +13,40 @@ interface LoansListViewProps {
   initialQuery?: string;
 }
 
+interface LoanModalEmi {
+  id: string;
+  installment_number: number;
+  due_date: string;
+  amount: number;
+  is_paid?: boolean;
+  status: string;
+}
+
+interface LoanModalData {
+  schedule?: {
+    total_payable?: number;
+    total_paid?: number;
+    outstanding_balance?: number;
+    emis?: LoanModalEmi[];
+  };
+  sanctioned_amount?: number;
+  net_disbursed_amount?: number;
+  apr_percentage?: number;
+  apr?: number;
+  emi_amount?: number;
+  principal_outstanding?: number;
+  outstanding_principal?: number;
+  foreclosure_charges?: number;
+  total_foreclosure_amount?: number;
+  [key: string]: unknown;
+}
+
 export function LoansListView({ loans, user, initialQuery = "" }: LoansListViewProps) {
   const [search, setSearch] = useState(initialQuery);
   const [statusFilter, setStatusFilter] = useState<"ALL" | "ACTIVE" | "IN_PROGRESS" | "CLOSED">("ALL");
   const [modalTitle, setModalTitle] = useState("");
   const [modalLoading, setModalLoading] = useState(false);
-  const [modalData, setModalData] = useState<any>(null);
+  const [modalData, setModalData] = useState<LoanModalData | null>(null);
   const [modalKind, setModalKind] = useState<"statement" | "kfs" | "foreclose" | null>(null);
   const [modalLoanId, setModalLoanId] = useState<string>("");
 
@@ -363,7 +391,7 @@ export function LoansListView({ loans, user, initialQuery = "" }: LoansListViewP
                     </div>
                   </div>
                   <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
-                    {(modalData?.schedule?.emis || []).map((emi: any) => (
+                    {(modalData?.schedule?.emis || []).map((emi) => (
                       <div key={emi.id} className="p-3 flex items-center justify-between">
                         <div>
                           <p className="font-semibold">Installment #{emi.installment_number}</p>
@@ -384,7 +412,7 @@ export function LoansListView({ loans, user, initialQuery = "" }: LoansListViewP
                     ))}
                   </div>
                 </div>
-              ) : modalData ? (
+              ) : modalKind === "kfs" && modalData ? (
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-muted/40 border border-border">
                     <div>

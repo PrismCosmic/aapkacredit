@@ -1,7 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, FileText, CheckCircle, Wallet, IndianRupee, TrendingUp, ShieldCheck, Coins } from "lucide-react";
 
-export function MetricsCards({ initialData }: { initialData?: any }) {
+export interface DashboardMetricsData {
+  pending_approvals?: number;
+  total_users?: number;
+  total_credit_checks?: number;
+  assessment_fee_revenue?: number;
+  active_loans?: number;
+  total_disbursed?: number;
+  total_disbursed_amount?: number;
+  collection_efficiency_pct?: number;
+  bureau_approval_rate_pct?: number;
+  total_repaid?: number;
+  overdue_loans?: number;
+}
+
+export function MetricsCards({ initialData }: { initialData?: DashboardMetricsData | null }) {
   const pendingApplications =
     initialData?.pending_approvals !== undefined && initialData?.pending_approvals !== null
       ? Number(initialData.pending_approvals)

@@ -11,20 +11,40 @@ import {
   Search,
   CheckCircle2,
   Clock,
-  AlertTriangle,
   RotateCcw,
   IndianRupee,
-  Building2,
   Hash,
-  ArrowUpRight,
-  ShieldCheck,
   Zap
 } from "lucide-react";
 import { toast } from "sonner";
 import { retryDisbursementAction } from "@/app/actions/admin";
 
-export function DisbursementsTable({ initialData, meta }: { initialData: any[]; meta?: any }) {
-  const [disbursements, setDisbursements] = useState(initialData || []);
+export interface DisbursementRow {
+  id: string;
+  loan_id: string;
+  customer_name: string;
+  mobile: string;
+  bank_name: string;
+  account_number?: string;
+  ifsc_code?: string;
+  ifsc?: string;
+  utr_number?: string | null;
+  amount: number;
+  net_disbursed?: number;
+  processing_fee?: number;
+  channel?: string;
+  status: string;
+  created_at?: string;
+}
+
+export function DisbursementsTable({
+  initialData,
+  meta,
+}: {
+  initialData: DisbursementRow[];
+  meta?: { total_disbursed?: number; success_rate?: number; connected_gateway?: string };
+}) {
+  const [disbursements, setDisbursements] = useState<DisbursementRow[]>(initialData || []);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [loadingId, setLoadingId] = useState<string | null>(null);
@@ -195,7 +215,7 @@ export function DisbursementsTable({ initialData, meta }: { initialData: any[]; 
                       <td className="px-4 py-3 font-medium">
                         <div className="font-mono tabular-nums">{item.id}</div>
                         <div className="text-[10px] text-muted-foreground font-mono tabular-nums">
-                          {new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                          {item.created_at ? new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Recent"}
                         </div>
                       </td>
 
@@ -207,9 +227,9 @@ export function DisbursementsTable({ initialData, meta }: { initialData: any[]; 
                       </td>
 
                       <td className="px-4 py-3">
-                        <div className="font-mono font-bold text-foreground tabular-nums">₹{item.net_disbursed.toLocaleString()}</div>
+                        <div className="font-mono font-bold text-foreground tabular-nums">₹{(item.net_disbursed ?? item.amount).toLocaleString()}</div>
                         <div className="text-[10px] text-muted-foreground font-mono tabular-nums">
-                          Gross: ₹{item.amount.toLocaleString()} (-₹{item.processing_fee} fee)
+                          Gross: ₹{item.amount.toLocaleString()} (-₹{item.processing_fee ?? 0} fee)
                         </div>
                       </td>
 
