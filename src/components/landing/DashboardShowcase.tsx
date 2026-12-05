@@ -1,5 +1,3 @@
-"use client";
-
 import { TrendingUp, Wallet, CheckCircle2, Activity, Calculator } from "lucide-react";
 import { Reveal } from "@/components/fx/Reveal";
 
